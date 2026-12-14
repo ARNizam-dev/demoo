@@ -48,9 +48,9 @@ export function Hero() {
                 fill
                 priority={index === 0}
                 sizes="100vw"
-                className={`object-cover ${
+                className={`object-cover transition-transform duration-[6000ms] ease-out motion-reduce:transition-none motion-reduce:scale-100 ${
                   index === 0 ? "object-[75%_15%]" : "object-center"
-                }`}
+                } ${index === selectedIndex ? "scale-105" : "scale-100"}`}
               />
 
               <div

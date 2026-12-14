@@ -59,8 +59,17 @@ export function FeaturedProjects() {
                       alt={project.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#061440]/90 via-[#061440]/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 transition-all duration-300 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100">
+                      <p className="font-heading text-sm font-semibold leading-snug text-white">
+                        {project.title}
+                      </p>
+                    </div>
                   </div>
                 </div>
               ))}

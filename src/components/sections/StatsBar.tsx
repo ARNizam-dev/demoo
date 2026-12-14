@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { Building2, Calendar, Clock, HardHat, Users } from "lucide-react";
 import { STATS } from "@/data/content";
 
@@ -9,9 +12,87 @@ const statIconMap = {
   building: Building2,
 };
 
+function parseStatValue(raw: string): { target: number; suffix: string } {
+  const match = raw.match(/^(\d+)(.*)$/);
+  if (!match) return { target: 0, suffix: raw };
+  return { target: Number(match[1]), suffix: match[2] };
+}
+
+function CountUpValue({
+  value,
+  active,
+}: {
+  value: string;
+  active: boolean;
+}) {
+  const { target, suffix } = parseStatValue(value);
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!active) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced || target === 0) {
+      setDisplay(target);
+      return;
+    }
+
+    const duration = 1100;
+    let startTime: number | null = null;
+    let frameId = 0;
+
+    const step = (timestamp: number) => {
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(target * eased));
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(step);
+      }
+    };
+
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [active, target]);
+
+  return (
+    <>
+      {active ? display : 0}
+      {suffix}
+    </>
+  );
+}
+
 export function StatsBar() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setHasAnimated(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-label="Key Statistics"
       className="border-b border-gray-100 bg-white"
     >
@@ -28,8 +109,8 @@ export function StatsBar() {
                   <Icon className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="font-heading text-[26px] font-bold leading-none text-navy xl:text-[28px]">
-                    {stat.value}
+                  <p className="font-heading text-[26px] font-bold leading-none text-navy tabular-nums xl:text-[28px]">
+                    <CountUpValue value={stat.value} active={hasAnimated} />
                   </p>
                   <p className="mt-1 text-xs font-medium text-muted">
                     {stat.label}

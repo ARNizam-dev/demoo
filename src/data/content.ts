@@ -106,13 +106,11 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Business Solutions",
     href: "#services",
     children: [
-      { label: "Core Divisions", href: "#services" },
       { label: "Manpower Solutions", href: "#manpower-solutions" },
       { label: "Facilities Management", href: "#facilities-management" },
     ],
   },
   { label: "Projects", href: "#projects" },
-  { label: "Accreditation", href: "#why-choose-us" },
   { label: "Careers", href: "#contact" },
   { label: "Contact Us", href: "#contact" },
 ];
