@@ -103,10 +103,10 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#home", active: true },
   { label: "About Us", href: "#about" },
   {
-    label: "Our Services",
+    label: "Business Solutions",
     href: "#services",
     children: [
-      { label: "Business Divisions", href: "#services" },
+      { label: "Core Divisions", href: "#services" },
       { label: "Manpower Solutions", href: "#manpower-solutions" },
       { label: "Facilities Management", href: "#facilities-management" },
     ],
@@ -150,7 +150,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 export const HERO_ACTIONS = {
-  primaryLabel: "Our Services",
+  primaryLabel: "Business Solutions",
   primaryHref: "#services",
   secondaryLabel: "Contact Us",
   secondaryHref: "#contact",
