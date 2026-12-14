@@ -96,23 +96,31 @@ export function StatsBar() {
       aria-label="Key Statistics"
       className="border-b border-gray-100 bg-white"
     >
-      <div className="mx-auto max-w-[1240px] px-6 py-7 lg:px-10">
-        <div className="grid grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 sm:gap-5 sm:divide-y-0 md:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x">
-          {STATS.map((stat) => {
+      <div className="mx-auto max-w-[1240px] px-4 py-5 sm:px-6 lg:px-10 lg:py-7">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-gray-200">
+          {STATS.map((stat, index) => {
             const Icon = statIconMap[stat.icon];
+            const isLast = index === STATS.length - 1;
             return (
               <div
                 key={stat.label}
-                className="flex items-center gap-3.5 py-4 sm:py-2 lg:px-5 lg:py-3 lg:first:pl-0 lg:last:pr-0"
+                className={`flex items-center gap-2.5 rounded-xl border border-gray-100 bg-surface/60 p-3 sm:gap-3.5 sm:p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-5 lg:py-3 lg:first:pl-0 lg:last:pr-0 ${
+                  isLast
+                    ? "col-span-2 justify-center sm:col-span-1 sm:justify-start"
+                    : ""
+                }`}
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-navy">
-                  <Icon className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-navy shadow-sm sm:h-11 sm:w-11 lg:bg-transparent lg:shadow-none">
+                  <Icon
+                    className="h-5 w-5 stroke-[1.5] sm:h-6 sm:w-6 lg:h-7 lg:w-7"
+                    aria-hidden="true"
+                  />
                 </div>
-                <div>
-                  <p className="font-heading text-[26px] font-bold leading-none text-navy tabular-nums xl:text-[28px]">
+                <div className="min-w-0">
+                  <p className="font-heading text-xl font-bold leading-none text-navy tabular-nums sm:text-[26px] xl:text-[28px]">
                     <CountUpValue value={stat.value} active={hasAnimated} />
                   </p>
-                  <p className="mt-1 text-xs font-medium text-muted">
+                  <p className="mt-1 text-[11px] font-medium leading-tight text-muted sm:text-xs">
                     {stat.label}
                   </p>
                 </div>
