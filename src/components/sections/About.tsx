@@ -12,20 +12,33 @@ const pillarIconMap = {
 export function About() {
   return (
     <section id="about" className="bg-white py-16 lg:py-20">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div className="lg:col-span-5">
-          <div className="relative h-[300px] w-full overflow-hidden rounded-3xl bg-gray-200 shadow-card sm:h-[360px]">
-            <SafeImage
-              src={ABOUT_CONTENT.image}
-              alt={ABOUT_CONTENT.imageAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
-            />
+          <div className="relative mx-auto max-w-[480px] lg:max-w-none">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 h-56 w-28 -translate-x-10 -translate-y-6 rotate-[18deg] bg-navy"
+              className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl border-2 border-navy/15 bg-surface"
             />
+
+            <div className="relative h-[300px] w-full overflow-hidden rounded-3xl bg-gray-200 shadow-[0_16px_44px_rgba(10,31,92,0.12)] ring-1 ring-navy/10 sm:h-[360px]">
+              <SafeImage
+                src={ABOUT_CONTENT.image}
+                alt={ABOUT_CONTENT.imageAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 150 230"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute left-0 top-0 h-[60%] w-[32%]"
+              >
+                <polygon points="0,0 142,0 0,224" fill="#1E40AF" opacity="0.45" />
+                <polygon points="0,0 120,0 0,192" fill="#0A1F5C" />
+              </svg>
+            </div>
           </div>
         </div>
 
