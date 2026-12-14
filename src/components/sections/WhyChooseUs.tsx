@@ -23,13 +23,13 @@ export function WhyChooseUs() {
           </h2>
         </div>
 
-        <div className="grid flex-1 grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="grid flex-1 grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:grid-cols-4 lg:gap-0 lg:divide-x">
           {WHY_CHOOSE_US_ITEMS.map((item, index) => {
             const Icon = whyIconMap[item.icon];
             return (
               <div
                 key={item.title}
-                className={`py-4 sm:px-5 sm:py-3 lg:py-1 ${
+                className={`py-4 sm:py-2 lg:px-5 lg:py-1 ${
                   index === 0 ? "lg:pl-0" : ""
                 } ${index === WHY_CHOOSE_US_ITEMS.length - 1 ? "lg:pr-0" : ""}`}
               >
