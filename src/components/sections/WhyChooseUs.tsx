@@ -3,6 +3,7 @@ import {
   WHY_CHOOSE_US_HEADER,
   WHY_CHOOSE_US_ITEMS,
 } from "@/data/content";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/ui/MotionPrimitives";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const whyIconMap = {
@@ -14,39 +15,36 @@ const whyIconMap = {
 
 export function WhyChooseUs() {
   return (
-    <section id="why-choose-us" className="bg-white py-14 lg:py-16">
+    <section id="why-choose-us" className="bg-white py-16 lg:py-20">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-10">
-        <div className="shrink-0 lg:w-[270px]">
+        <Reveal direction="left" className="shrink-0 lg:w-[270px]">
           <SectionLabel text={WHY_CHOOSE_US_HEADER.label} />
-          <h2 className="mt-3 font-heading text-2xl font-bold leading-snug text-navy sm:text-[26px]">
+          <h2 className="mt-3 font-heading text-2xl font-bold leading-snug text-navy sm:text-[28px]">
             {WHY_CHOOSE_US_HEADER.heading}
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="grid flex-1 grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:grid-cols-4 lg:gap-0 lg:divide-x">
-          {WHY_CHOOSE_US_ITEMS.map((item, index) => {
+        <StaggerGrid className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {WHY_CHOOSE_US_ITEMS.map((item) => {
             const Icon = whyIconMap[item.icon];
             return (
-              <div
+              <StaggerItem
                 key={item.title}
-                className={`py-4 sm:py-2 lg:px-5 lg:py-1 ${
-                  index === 0 ? "lg:pl-0" : ""
-                } ${index === WHY_CHOOSE_US_ITEMS.length - 1 ? "lg:pr-0" : ""}`}
+                className="group rounded-2xl border border-navy/10 bg-surface/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-navy/25 hover:bg-white hover:shadow-card"
               >
-                <Icon
-                  className="h-7 w-7 text-navy stroke-[1.5]"
-                  aria-hidden="true"
-                />
-                <h3 className="mt-3 font-heading text-sm font-semibold text-navy">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-navy shadow-sm transition-colors duration-200 group-hover:bg-navy group-hover:text-white">
+                  <Icon className="h-5 w-5 stroke-[1.6]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 font-heading text-sm font-semibold text-navy">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">
                   {item.description}
                 </p>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

@@ -94,30 +94,30 @@ export function StatsBar() {
     <section
       ref={sectionRef}
       aria-label="Key Statistics"
-      className="border-b border-gray-100 bg-white"
+      className="bg-surface/50 py-6 sm:py-8"
     >
-      <div className="mx-auto max-w-[1240px] px-4 py-5 sm:px-6 lg:px-10 lg:py-7">
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-gray-200">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
           {STATS.map((stat, index) => {
             const Icon = statIconMap[stat.icon];
             const isLast = index === STATS.length - 1;
             return (
               <div
                 key={stat.label}
-                className={`flex items-center gap-2.5 rounded-xl border border-gray-100 bg-surface/60 p-3 sm:gap-3.5 sm:p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-5 lg:py-3 lg:first:pl-0 lg:last:pr-0 ${
+                className={`group flex items-center gap-3 rounded-2xl border border-navy/10 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-card sm:p-4 ${
                   isLast
                     ? "col-span-2 justify-center sm:col-span-1 sm:justify-start"
                     : ""
                 }`}
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-navy shadow-sm sm:h-11 sm:w-11 lg:bg-transparent lg:shadow-none">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-navy transition-colors duration-200 group-hover:bg-navy group-hover:text-white sm:h-11 sm:w-11">
                   <Icon
-                    className="h-5 w-5 stroke-[1.5] sm:h-6 sm:w-6 lg:h-7 lg:w-7"
+                    className="h-5 w-5 stroke-[1.6] sm:h-6 sm:w-6"
                     aria-hidden="true"
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-heading text-xl font-bold leading-none text-navy tabular-nums sm:text-[26px] xl:text-[28px]">
+                  <p className="font-heading text-xl font-bold leading-none text-navy tabular-nums sm:text-2xl xl:text-[26px]">
                     <CountUpValue value={stat.value} active={hasAnimated} />
                   </p>
                   <p className="mt-1 text-[11px] font-medium leading-tight text-muted sm:text-xs">

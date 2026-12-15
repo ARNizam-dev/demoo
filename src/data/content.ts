@@ -80,7 +80,7 @@ export interface HeroSlide {
 
 export const SITE_INFO = {
   brandName: "GTCGlobal",
-  brandTagline: "GENERAL CONTRACTING",
+  brandTagline: "MANPOWER SOLUTIONS",
   logoPath: "/images/logo.svg",
   location: "Dubai, UAE",
   phone: "+971 4 123 4567",

@@ -1,9 +1,15 @@
+"use client";
+
 import { ArrowRight, Phone } from "lucide-react";
 import { CTA_BANNER } from "@/data/content";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/MotionPrimitives";
+import { useQuoteModal } from "@/components/ui/QuoteModal";
 import { SafeImage } from "@/components/ui/SafeImage";
 
 export function CTABanner() {
+  const { openQuoteModal } = useQuoteModal();
+
   return (
     <section
       id="contact"
@@ -20,7 +26,7 @@ export function CTABanner() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-6 px-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:px-10">
+      <Reveal className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-6 px-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:px-10">
         <div>
           <h3 className="font-heading text-2xl font-bold leading-snug text-white sm:text-[28px]">
             {CTA_BANNER.heading}
@@ -35,12 +41,12 @@ export function CTABanner() {
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>{CTA_BANNER.phoneLabel}</span>
           </Button>
-          <Button href={CTA_BANNER.ctaHref} variant="white">
+          <Button onClick={() => openQuoteModal()} variant="white">
             <span>{CTA_BANNER.ctaLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
