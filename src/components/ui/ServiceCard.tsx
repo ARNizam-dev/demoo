@@ -41,9 +41,6 @@ export function ServiceCard({ service }: ServiceCardProps) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <span className="absolute right-3 top-3 rounded-md bg-navy/85 px-2 py-0.5 font-heading text-[11px] font-semibold tracking-wider text-white backdrop-blur-sm">
-          {service.number}
-        </span>
       </div>
 
       <div className="relative flex flex-1 flex-col px-5 pb-5 pt-4">

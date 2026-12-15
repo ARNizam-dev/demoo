@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowRight, ChevronLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FEATURED_PROJECTS, PROJECTS_HEADER } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { SafeImage } from "@/components/ui/SafeImage";
@@ -81,9 +81,9 @@ export function FeaturedProjects() {
               type="button"
               onClick={scrollPrev}
               aria-label="Previous project"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-muted transition-colors hover:border-navy hover:text-navy"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors hover:bg-navy hover:text-white"
             >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
             <button
               type="button"
