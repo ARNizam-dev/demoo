@@ -2,6 +2,7 @@ import { CTABanner } from "@/components/layout/CTABanner";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
+import { ClientsAndCertifications } from "@/components/sections/ClientsAndCertifications";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { Hero } from "@/components/sections/Hero";
 import { SectorMarquee } from "@/components/sections/SectorMarquee";
@@ -23,6 +24,7 @@ export default function HomePage() {
           <About />
           <Services />
           <FeaturedProjects />
+          <ClientsAndCertifications />
           <WhyChooseUs />
           <CTABanner />
         </main>

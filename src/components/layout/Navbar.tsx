@@ -55,7 +55,7 @@ export function Navbar() {
         className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-6 lg:px-10"
       >
         <Link
-          href="#home"
+          href="/"
           onClick={() => setMobileOpen(false)}
           className="flex min-w-0 shrink items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           aria-label={SITE_INFO.brandName}
