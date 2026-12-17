@@ -17,7 +17,7 @@ export function Hero() {
     <section
       id="home"
       aria-label="Hero"
-      className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-[#020917] pb-16 pt-40 text-white sm:pb-24 sm:pt-48"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#020917] pb-14 pt-24 text-white sm:pb-20 sm:pt-36 lg:justify-end lg:pb-24 lg:pt-48"
     >
       {/* Full-Bleed Industrial Photo with Dark Blue Gradient Wash & Gentle Motion */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -119,22 +119,22 @@ export function Hero() {
             initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.62, ease: EASE }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5"
           >
             <motion.button
               type="button"
               onClick={() => openQuoteModal()}
               whileHover={prefersReduced ? undefined : { x: 3 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="group inline-flex h-14 items-stretch overflow-hidden rounded-sm shadow-xl"
+              className="group inline-flex h-12 items-stretch overflow-hidden rounded-sm shadow-xl sm:h-14"
             >
-              <span className="flex w-14 items-center justify-center bg-[#061440] text-accent transition-colors group-hover:bg-accent group-hover:text-[#061440]">
+              <span className="flex w-12 items-center justify-center bg-[#061440] text-accent transition-colors group-hover:bg-accent group-hover:text-[#061440] sm:w-14">
                 <Wrench
-                  className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12"
+                  className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12 sm:h-5 sm:w-5"
                   aria-hidden="true"
                 />
               </span>
-              <span className="flex items-center bg-[#0284C7] px-7 text-sm font-semibold text-white transition-colors group-hover:bg-[#0A1F5C]">
+              <span className="flex items-center bg-[#0284C7] px-5 text-xs font-semibold text-white transition-colors group-hover:bg-[#0A1F5C] sm:px-7 sm:text-sm">
                 Request a Quotation
               </span>
             </motion.button>
@@ -145,7 +145,7 @@ export function Hero() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-14 items-center gap-2.5 rounded-sm border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-emerald-400/60 hover:bg-emerald-600/80"
+              className="inline-flex h-12 items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:border-emerald-400/60 hover:bg-emerald-600/80 sm:h-14 sm:gap-2.5 sm:px-6 sm:text-sm"
             >
               <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
               <span>WhatsApp Enquiry</span>

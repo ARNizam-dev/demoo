@@ -42,7 +42,7 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, scale: 0.94, ...offset }}
       whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ ...SPRING_BOUNCE, delay }}
       className={className}
     >
@@ -71,7 +71,7 @@ export function BounceImage({
       initial={{ opacity: 0, scale: 0.88, y: 28 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
       whileHover={{ y: -6, scale: 1.015 }}
-      viewport={{ once: true, amount: 0.18 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ ...SPRING_BOUNCE, stiffness: 200, damping: 16, delay }}
       className={className}
     >
@@ -97,7 +97,7 @@ export function StaggerGrid({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={{
         hidden: {},
         visible: {
