@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type MouseEvent } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { SafeImage } from "@/components/ui/SafeImage";
@@ -23,18 +23,6 @@ export function SlidingOverlayCards({
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
   const prefersReduced = useReducedMotion();
 
-  const handleCardClick = (
-    e: MouseEvent<HTMLAnchorElement>,
-    idx: number,
-    isActive: boolean
-  ) => {
-    // On mobile/touch or if card isn't active yet, first tap opens the white description box
-    if (!isActive) {
-      e.preventDefault();
-      setActiveIndex(idx);
-    }
-  };
-
   return (
     <div className="relative overflow-hidden rounded-2xl border border-navy/10 shadow-card">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
@@ -54,12 +42,19 @@ export function SlidingOverlayCards({
                 delay: idx * 0.08,
               }}
             >
-              <Link
-                href={item.href}
-                onClick={(e) => handleCardClick(e, idx, isActive)}
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => setActiveIndex(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveIndex(idx);
+                  }
+                }}
                 onMouseEnter={() => setActiveIndex(idx)}
                 onFocus={() => setActiveIndex(idx)}
-                className="group relative flex h-[270px] flex-col justify-end overflow-hidden border-b border-white/10 bg-[#061440] sm:h-[320px] sm:border-b-0 sm:border-r sm:last:border-r-0 lg:h-[380px]"
+                className="group relative flex h-[270px] cursor-pointer flex-col justify-end overflow-hidden border-b border-white/10 bg-[#061440] sm:h-[320px] sm:border-b-0 sm:border-r sm:last:border-r-0 lg:h-[380px]"
               >
                 {/* Background Photo */}
                 <SafeImage
@@ -125,12 +120,17 @@ export function SlidingOverlayCards({
                     {item.description}
                   </p>
 
-                  {/* Bottom-Right Square Arrow Button (navigates to service page) */}
-                  <span className="absolute bottom-0 right-0 flex h-11 w-11 items-center justify-center bg-[#0284C7] text-white transition-colors group-hover:bg-navy">
+                  {/* Only the Blue Arrow Button navigates to the service page */}
+                  <Link
+                    href={item.href}
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`View ${item.title} details`}
+                    className="absolute bottom-0 right-0 flex h-11 w-11 items-center justify-center bg-[#0284C7] text-white transition-colors hover:bg-navy"
+                  >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                  </span>
+                  </Link>
                 </motion.div>
-              </Link>
+              </div>
             </motion.div>
           );
         })}
