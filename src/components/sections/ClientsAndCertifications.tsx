@@ -161,31 +161,31 @@ export function ClientsAndCertifications() {
             exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
           >
-            <StaggerGrid className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <StaggerGrid className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
               {items.map((item) => (
                 <StaggerItem key={item.title} className="flex">
-                  <div className="group relative flex w-full flex-col justify-between overflow-hidden rounded-tl-[28px] rounded-br-[28px] rounded-tr-lg rounded-bl-lg border border-navy/10 bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0284C7]/45 hover:shadow-subtle-3">
+                  <div className="group relative flex w-full flex-col justify-between overflow-hidden rounded-tl-[20px] rounded-br-[20px] rounded-tr-md rounded-bl-md border border-navy/10 bg-white p-3.5 shadow-subtle transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0284C7]/45 hover:shadow-subtle-3 sm:rounded-tl-[28px] sm:rounded-br-[28px] sm:rounded-tr-lg sm:rounded-bl-lg sm:p-6">
                     {/* Top-right diagonal architectural corner accent */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-6 -top-6 h-16 w-16 rotate-45 bg-gradient-to-br from-[#0284C7]/15 to-accent/25 transition-transform duration-300 group-hover:scale-125"
+                      className="pointer-events-none absolute -right-6 -top-6 h-12 w-12 rotate-45 bg-gradient-to-br from-[#0284C7]/15 to-accent/25 transition-transform duration-300 group-hover:scale-125 sm:h-16 sm:w-16"
                     />
 
                     <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm bg-gradient-to-br from-[#061440] to-[#0A1F5C] text-accent shadow-sm transition-colors duration-300 group-hover:from-[#0284C7] group-hover:to-[#0A1F5C] group-hover:text-white">
-                          <ActiveIcon className="h-5 w-5" aria-hidden="true" />
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-tl-lg rounded-br-lg rounded-tr-sm rounded-bl-sm bg-gradient-to-br from-[#061440] to-[#0A1F5C] text-accent shadow-sm transition-colors duration-300 group-hover:from-[#0284C7] group-hover:to-[#0A1F5C] group-hover:text-white sm:h-11 sm:w-11 sm:rounded-tl-xl sm:rounded-br-xl">
+                          <ActiveIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                         </span>
 
-                        <span className="rounded-full border border-[#0284C7]/25 bg-[#0284C7]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
+                        <span className="rounded-full border border-[#0284C7]/25 bg-[#0284C7]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#0284C7] sm:px-3 sm:py-1 sm:text-[10px]">
                           {item.badge}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 font-sans text-base font-bold leading-snug text-navy-dark transition-colors group-hover:text-[#0284C7]">
+                      <h3 className="mt-3 font-sans text-xs font-bold leading-snug text-navy-dark transition-colors group-hover:text-[#0284C7] sm:mt-5 sm:text-base">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-muted">
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-muted sm:mt-2 sm:text-xs">
                         {item.subtitle}
                       </p>
                     </div>
@@ -193,7 +193,7 @@ export function ClientsAndCertifications() {
                     {/* Bottom subtle accent line */}
                     <div
                       aria-hidden="true"
-                      className="mt-5 h-[2px] w-10 bg-navy/15 transition-all duration-300 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#0284C7] group-hover:to-accent"
+                      className="mt-3 h-[2px] w-8 bg-navy/15 transition-all duration-300 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#0284C7] group-hover:to-accent sm:mt-5 sm:w-10"
                     />
                   </div>
                 </StaggerItem>
