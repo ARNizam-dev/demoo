@@ -135,8 +135,10 @@ export function StatsBar() {
                     damping: 20,
                     delay: index * 0.07,
                   }}
-                  className={`group flex flex-col items-start ${
-                    isLast ? "col-span-2 md:col-span-1" : ""
+                  className={`group flex flex-col ${
+                    isLast
+                      ? "col-span-2 items-center text-center md:col-span-1 md:items-start md:text-left"
+                      : "items-start"
                   }`}
                 >
                   <p className="font-sans text-3xl font-bold leading-none tracking-tight text-navy-dark tabular-nums sm:text-[42px]">
