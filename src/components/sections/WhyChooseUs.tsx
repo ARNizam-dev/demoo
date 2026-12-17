@@ -22,6 +22,10 @@ export function WhyChooseUs() {
           <h2 className="mt-3 font-heading text-2xl font-bold leading-snug text-navy sm:text-[28px]">
             {WHY_CHOOSE_US_HEADER.heading}
           </h2>
+          <p className="mt-3 text-xs leading-relaxed text-muted sm:text-sm">
+            Committed to compliance, rapid mobilization, and zero-harm site
+            delivery across the UAE.
+          </p>
         </Reveal>
 
         <StaggerGrid className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -30,15 +34,19 @@ export function WhyChooseUs() {
             return (
               <StaggerItem
                 key={item.title}
-                className="group rounded-2xl border border-navy/10 bg-surface/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-navy/25 hover:bg-white hover:shadow-card"
+                className="group relative overflow-hidden rounded-2xl bg-gradient-to-b from-surface/80 to-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-1.5 hover:shadow-subtle-2"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-navy shadow-sm transition-colors duration-200 group-hover:bg-navy group-hover:text-white">
-                  <Icon className="h-5 w-5 stroke-[1.6]" aria-hidden="true" />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy via-[#0284C7] to-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-white shadow-sm transition-colors duration-300 group-hover:bg-[#0284C7]">
+                  <Icon className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-heading text-sm font-semibold text-navy">
+                <h3 className="mt-5 font-heading text-base font-bold text-navy">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                <p className="mt-2 text-xs leading-relaxed text-muted">
                   {item.description}
                 </p>
               </StaggerItem>

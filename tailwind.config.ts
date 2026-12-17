@@ -19,11 +19,23 @@ const config: Config = {
         surface: "#F5F7FB",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        heading: ["var(--font-poppins)", "sans-serif"],
+        sans: ["var(--font-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-editorial)", "Georgia", "serif"],
+      },
+      borderRadius: {
+        xl: "12px",
+        "2xl": "16px",
+        "2xl-2": "20px",
+        "3xl": "24px",
       },
       boxShadow: {
-        card: "0 8px 30px rgba(10, 31, 92, 0.08)",
+        card: "rgba(10, 31, 92, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 0px 8px 30px 0px",
+        subtle:
+          "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 4px 24px 0px",
+        "subtle-2":
+          "rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 8px 40px 0px",
+        "subtle-3":
+          "rgba(4, 23, 43, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px",
       },
     },
   },

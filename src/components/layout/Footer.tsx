@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FOOTER_LINKS, SITE_INFO } from "@/data/content";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 export function Footer() {
   const [logoError, setLogoError] = useState(false);
@@ -12,7 +13,7 @@ export function Footer() {
   return (
     <footer className="bg-navy-dark text-white/80">
       <div className="mx-auto max-w-[1240px] px-6 py-10 lg:px-10">
-        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row md:items-center">
+        <Reveal className="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row md:items-center">
           <div>
             <Link
               href="#home"
@@ -79,7 +80,7 @@ export function Footer() {
               <span>{SITE_INFO.email}</span>
             </Link>
           </div>
-        </div>
+        </Reveal>
 
         <div className="pt-6 text-center text-xs text-white/60">
           {SITE_INFO.copyright}

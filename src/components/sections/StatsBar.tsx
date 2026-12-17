@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Building2, Calendar, Clock, HardHat, Users } from "lucide-react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { STATS } from "@/data/content";
 
-const statIconMap = {
-  calendar: Calendar,
-  "hard-hat": HardHat,
-  clock: Clock,
-  users: Users,
-  building: Building2,
+const STAT_DESCRIPTIONS: Record<string, string> = {
+  "Years of Experience": "Proven industrial & facility delivery across the UAE.",
+  "Finished Projects": "Successfully mobilized & delivered on schedule.",
+  "Ongoing Projects": "Active workforce & site operations across Emirates.",
+  "Skilled Professionals": "Trade-tested engineers, technicians & safety staff.",
+  "Core Business Divisions": "Manpower Solutions & Facilities Management.",
 };
 
 function parseStatValue(raw: string): { target: number; suffix: string } {
@@ -71,6 +77,15 @@ function CountUpValue({
 export function StatsBar() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "center center"],
+  });
+
+  const rawY = useTransform(scrollYProgress, [0, 1], [16, -64]);
+  const smoothY = useSpring(rawY, { stiffness: 140, damping: 24 });
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -83,7 +98,7 @@ export function StatsBar() {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
@@ -94,40 +109,58 @@ export function StatsBar() {
     <section
       ref={sectionRef}
       aria-label="Key Statistics"
-      className="bg-surface/50 py-6 sm:py-8"
+      className="relative z-20 bg-surface py-10 sm:py-12"
     >
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {STATS.map((stat, index) => {
-            const Icon = statIconMap[stat.icon];
-            const isLast = index === STATS.length - 1;
-            return (
-              <div
-                key={stat.label}
-                className={`group flex items-center gap-3 rounded-2xl border border-navy/10 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-card sm:p-4 ${
-                  isLast
-                    ? "col-span-2 justify-center sm:col-span-1 sm:justify-start"
-                    : ""
-                }`}
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-navy transition-colors duration-200 group-hover:bg-navy group-hover:text-white sm:h-11 sm:w-11">
-                  <Icon
-                    className="h-5 w-5 stroke-[1.6] sm:h-6 sm:w-6"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-heading text-xl font-bold leading-none text-navy tabular-nums sm:text-2xl xl:text-[26px]">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+        <motion.div
+          style={prefersReduced ? undefined : { y: smoothY }}
+          initial={prefersReduced ? false : { opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.45 }}
+          className="border border-navy/10 bg-white px-6 py-9 text-text shadow-[0_24px_60px_rgba(3,13,28,0.12)] sm:px-10 sm:py-11 lg:px-12"
+        >
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+            {STATS.map((stat, index) => {
+              const isLast = index === STATS.length - 1;
+              return (
+                <motion.div
+                  key={stat.label}
+                  initial={prefersReduced ? false : { opacity: 0, x: -18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 210,
+                    damping: 20,
+                    delay: index * 0.07,
+                  }}
+                  className={`group flex flex-col items-start ${
+                    isLast ? "col-span-2 md:col-span-1" : ""
+                  }`}
+                >
+                  <p className="font-sans text-3xl font-bold leading-none tracking-tight text-navy-dark tabular-nums sm:text-[42px]">
                     <CountUpValue value={stat.value} active={hasAnimated} />
                   </p>
-                  <p className="mt-1 text-[11px] font-medium leading-tight text-muted sm:text-xs">
+
+                  {/* Short Accent Bar */}
+                  <span
+                    aria-hidden="true"
+                    className="mt-3.5 h-[3px] w-11 bg-[#0284C7] transition-all duration-300 group-hover:w-16 group-hover:bg-accent"
+                  />
+
+                  <h3 className="mt-4 font-sans text-sm font-bold text-navy sm:text-base">
                     {stat.label}
+                  </h3>
+
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                    {STAT_DESCRIPTIONS[stat.label] ?? ""}
                   </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

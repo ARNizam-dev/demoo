@@ -86,8 +86,10 @@ export function FeaturedProjects() {
                   key={project.id}
                   className="min-w-0 flex-[0_0_100%] pl-4 sm:flex-[0_0_50%] lg:flex-[0_0_50%]"
                 >
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ y: -6, scale: 1.02 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 18 }}
                     onClick={() => setSelectedProject(project)}
                     aria-label={`View details for ${project.title}`}
                     className="group relative flex h-[280px] w-full flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-navy-dark text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21E]"
@@ -140,7 +142,7 @@ export function FeaturedProjects() {
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </motion.button>
                 </div>
               ))}
             </div>

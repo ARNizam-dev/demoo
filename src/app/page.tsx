@@ -5,7 +5,6 @@ import { About } from "@/components/sections/About";
 import { ClientsAndCertifications } from "@/components/sections/ClientsAndCertifications";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { Hero } from "@/components/sections/Hero";
-import { SectorMarquee } from "@/components/sections/SectorMarquee";
 import { Services } from "@/components/sections/Services";
 import { StatsBar } from "@/components/sections/StatsBar";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
@@ -20,7 +19,6 @@ export default function HomePage() {
         <main className="flex-1">
           <Hero />
           <StatsBar />
-          <SectorMarquee />
           <About />
           <Services />
           <FeaturedProjects />

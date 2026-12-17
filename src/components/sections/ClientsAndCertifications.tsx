@@ -10,12 +10,16 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { CLIENTS_PARTNERS_DATA } from "@/data/content";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/ui/MotionPrimitives";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 type CredentialTab = "clients" | "partners" | "certifications" | "approvals";
 
-const TABS: { id: CredentialTab; label: string; icon: typeof Building2 }[] = [
+const TABS: {
+  id: CredentialTab;
+  label: string;
+  icon: typeof Building2;
+}[] = [
   { id: "clients", label: "Our Clients", icon: Building2 },
   { id: "partners", label: "Our Partners", icon: Handshake },
   { id: "certifications", label: "Our Certifications", icon: Award },
@@ -33,7 +37,7 @@ const LOGO_SHOWCASE = [
     code: "ISO 45001",
     label: "Health & Safety",
     sub: "2018 Certified",
-    accent: "bg-[#2BA5F7] text-[#030D1C]",
+    accent: "bg-[#0284C7] text-white",
   },
   {
     code: "MOHRE",
@@ -45,31 +49,31 @@ const LOGO_SHOWCASE = [
     code: "ISO 14001",
     label: "Environmental Mgmt",
     sub: "2015 Standard",
-    accent: "bg-navy-dark text-[#FFD21E]",
+    accent: "bg-navy-dark text-accent",
   },
   {
     code: "NEBOSH",
     label: "HSE Supervision",
     sub: "Zero-Harm Culture",
-    accent: "bg-[#FFD21E] text-[#051024]",
+    accent: "bg-accent text-navy-dark",
   },
   {
     code: "SIRA",
     label: "Security Aligned",
     sub: "Commercial Guarding",
-    accent: "bg-slate-900 text-white",
+    accent: "bg-[#030D1C] text-white",
   },
   {
-    code: "CIVIL DEFENCE",
+    code: "CIVIL DEF",
     label: "Life & Fire Safety",
     sub: "UAE Standards",
-    accent: "bg-navy text-[#FFD21E]",
+    accent: "bg-navy text-accent",
   },
   {
-    code: "MUNICIPALITY",
+    code: "DM / UAE",
     label: "Cleaning & Hygiene",
     sub: "Approved Protocols",
-    accent: "bg-[#2BA5F7] text-[#030D1C]",
+    accent: "bg-[#0284C7] text-white",
   },
 ];
 
@@ -79,13 +83,15 @@ export function ClientsAndCertifications() {
 
   const items = CLIENTS_PARTNERS_DATA[activeTab];
   const logoTrack = [...LOGO_SHOWCASE, ...LOGO_SHOWCASE];
+  const ActiveIcon =
+    TABS.find((t) => t.id === activeTab)?.icon ?? ShieldCheck;
 
   return (
-    <section id="credentials" className="bg-surface py-16 lg:py-20">
+    <section id="credentials" className="bg-surface py-16 lg:py-24">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <Reveal className="mx-auto max-w-2xl text-center">
           <SectionLabel text={CLIENTS_PARTNERS_DATA.label} centered />
-          <h2 className="mt-3 font-heading text-2xl font-bold leading-snug text-navy sm:text-3xl lg:text-[34px]">
+          <h2 className="mt-3 font-sans text-2xl font-bold leading-snug text-navy-dark sm:text-3xl lg:text-[38px]">
             {CLIENTS_PARTNERS_DATA.heading}
           </h2>
           <p className="mt-3 text-sm text-muted sm:text-[15px]">
@@ -93,29 +99,29 @@ export function ClientsAndCertifications() {
           </p>
         </Reveal>
 
-        {/* High-Visibility Auto-Sliding Logo & Credential Marquee */}
+        {/* Sleek Pill-Shaped Auto-Sliding Logo & Credential Marquee */}
         <div className="group relative mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
           <div className="flex w-max animate-marquee items-center gap-4 py-2">
             {logoTrack.map((logo, idx) => (
               <div
                 key={`${logo.code}-${idx}`}
-                className="flex min-w-[230px] items-center gap-3.5 rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-card transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#2BA5F7]/50"
+                className="flex items-center gap-3 rounded-full border border-navy/10 bg-white py-2 pl-2.5 pr-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#0284C7]/40"
               >
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-heading text-[10px] font-bold tracking-tight text-center leading-tight px-1 shadow-sm ${logo.accent}`}
+                  className={`flex h-10 min-w-[64px] shrink-0 items-center justify-center rounded-full px-3 font-sans text-[10px] font-bold tracking-wider uppercase ${logo.accent}`}
                 >
                   {logo.code}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate font-heading text-sm font-bold text-navy">
+                  <p className="whitespace-nowrap font-sans text-xs font-bold text-navy sm:text-sm">
                     {logo.label}
                   </p>
-                  <p className="flex items-center gap-1 text-[11px] font-medium text-muted">
+                  <p className="flex items-center gap-1 text-[10px] font-medium text-muted">
                     <CheckCircle2
                       className="h-3 w-3 shrink-0 text-emerald-600"
                       aria-hidden="true"
                     />
-                    <span className="truncate">{logo.sub}</span>
+                    <span className="whitespace-nowrap">{logo.sub}</span>
                   </p>
                 </div>
               </div>
@@ -146,7 +152,7 @@ export function ClientsAndCertifications() {
           })}
         </div>
 
-        {/* Grid */}
+        {/* Redesigned Leaf/Architectural Corner-Cut Cards */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -154,33 +160,47 @@ export function ClientsAndCertifications() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {items.map((item) => (
-              <div
-                key={item.title}
-                className="flex flex-col justify-between rounded-2xl border border-navy/10 bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-[#2BA5F7]/40"
-              >
-                <div>
-                  <span className="inline-block rounded-full bg-surface px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#2BA5F7]">
-                    {item.badge}
-                  </span>
-                  <h3 className="mt-4 font-heading text-base font-bold text-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                    {item.subtitle}
-                  </p>
-                </div>
-              </div>
-            ))}
+            <StaggerGrid className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {items.map((item) => (
+                <StaggerItem key={item.title} className="flex">
+                  <div className="group relative flex w-full flex-col justify-between overflow-hidden rounded-tl-[28px] rounded-br-[28px] rounded-tr-lg rounded-bl-lg border border-navy/10 bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0284C7]/45 hover:shadow-subtle-3">
+                    {/* Top-right diagonal architectural corner accent */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-6 -top-6 h-16 w-16 rotate-45 bg-gradient-to-br from-[#0284C7]/15 to-accent/25 transition-transform duration-300 group-hover:scale-125"
+                    />
+
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm bg-gradient-to-br from-[#061440] to-[#0A1F5C] text-accent shadow-sm transition-colors duration-300 group-hover:from-[#0284C7] group-hover:to-[#0A1F5C] group-hover:text-white">
+                          <ActiveIcon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+
+                        <span className="rounded-full border border-[#0284C7]/25 bg-[#0284C7]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
+                          {item.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 font-sans text-base font-bold leading-snug text-navy-dark transition-colors group-hover:text-[#0284C7]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-muted">
+                        {item.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Bottom subtle accent line */}
+                    <div
+                      aria-hidden="true"
+                      className="mt-5 h-[2px] w-10 bg-navy/15 transition-all duration-300 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#0284C7] group-hover:to-accent"
+                    />
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGrid>
           </motion.div>
         </AnimatePresence>
-
-        <p className="mt-6 text-center text-[11px] text-muted">
-          Client brand marks and project references are published strictly with
-          client authorization.
-        </p>
       </div>
     </section>
   );
