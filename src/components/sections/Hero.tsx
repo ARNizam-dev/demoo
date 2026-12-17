@@ -98,15 +98,16 @@ export function Hero() {
           className="object-cover object-center"
         />
 
-        {/* Subtle Top-to-Bottom Dark Blue Gradient (Lighter, lets photo shine clearly) */}
+        {/* Tight Top-Only Dark Navy Gradient (fades out by 38%) */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(2, 9, 23, 0.72) 0%, rgba(6, 20, 64, 0.45) 45%, rgba(10, 31, 92, 0.18) 80%, rgba(2, 9, 23, 0.1) 100%)",
+              "linear-gradient(180deg, rgba(2, 9, 23, 0.88) 0%, rgba(6, 20, 64, 0.52) 16%, rgba(10, 31, 92, 0.14) 30%, rgba(2, 9, 23, 0) 38%)",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#020917]/60 via-[#020917]/20 to-transparent" />
+        {/* Mobile readability scrim + light desktop left scrim */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#020917]/65 via-[#020917]/45 to-[#020917]/25 sm:from-[#020917]/30 sm:via-transparent sm:to-transparent" />
       </div>
 
       {/* Main Content — 3 Concise Content-Only Slides */}
@@ -131,14 +132,14 @@ export function Hero() {
                   </span>
                 </div>
 
-                <h1 className="mt-4 font-sans text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[58px]">
+                <h1 className="mt-4 font-sans text-4xl font-bold leading-[1.08] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(2,9,23,0.65)] sm:text-5xl lg:text-[58px]">
                   <span className="block">{currentSlide.line1}</span>
                   <span className="block text-[#7DD3FC]">
                     {currentSlide.line2}
                   </span>
                 </h1>
 
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/85 sm:text-base">
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/90 drop-shadow-[0_1px_8px_rgba(2,9,23,0.75)] sm:text-base sm:text-white/85">
                   {currentSlide.subtitle}
                 </p>
               </motion.div>
