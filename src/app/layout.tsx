@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_INFO } from "@/data/content";
 
@@ -9,7 +9,7 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const editorial = Newsreader({
+const editorial = Playfair_Display({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-editorial",
