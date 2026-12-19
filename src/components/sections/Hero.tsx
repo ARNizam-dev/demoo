@@ -35,6 +35,30 @@ const HERO_CONTENT_SLIDES = [
     subtitle:
       "Commercial cleaning, hospitality staffing, security, and offshore support.",
   },
+  {
+    id: "slide-4",
+    eyebrow: "Oil & Gas · Onshore & Offshore",
+    line1: "Safety-Certified Crews",
+    line2: "For Energy Operations.",
+    subtitle:
+      "6G welders, pipe fitters, and HSE officers supporting UAE energy facilities.",
+  },
+  {
+    id: "slide-5",
+    eyebrow: "Hospitality & Commercial Security",
+    line1: "Dependable Staffing for",
+    line2: "Hotels & Properties.",
+    subtitle:
+      "Front office, F&B teams, deep cleaning, and 24/7 commercial security personnel.",
+  },
+  {
+    id: "slide-6",
+    eyebrow: "Rapid UAE Mobilization",
+    line1: "100+ Projects Delivered",
+    line2: "With Zero-Harm HSE.",
+    subtitle:
+      "MOHRE-compliant, ISO-certified workforce deployment across every Emirate.",
+  },
 ];
 
 export function Hero() {
