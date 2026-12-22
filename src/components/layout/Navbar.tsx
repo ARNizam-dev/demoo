@@ -76,8 +76,8 @@ export function Navbar() {
                 src={SITE_INFO.logoPath}
                 alt={`${SITE_INFO.brandName} logo`}
                 width={155}
-                height={42}
-                className="h-8 w-auto object-contain brightness-0 invert sm:h-9"
+                height={64}
+                className="h-11 w-auto object-contain brightness-0 invert sm:h-14"
                 onError={() => setLogoError(true)}
               />
             ) : (

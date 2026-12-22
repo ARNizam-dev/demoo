@@ -1,5 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 48" fill="none">
-  <path d="M31.5 11.2C27.2 7.5 20.5 6.6 14.5 9.1C7.1 12.2 3.2 20.6 6 28.2C8.6 35.4 16.5 39.4 24.3 37.2C27.9 36.2 30.8 34 32.7 31.2C28.5 33.9 22.8 34.4 18 31.7C12 28.4 9.6 21 12.7 14.8C15.6 9.3 22.6 7.3 31.5 11.2Z" fill="#0A1F5C"/>
-  <text x="42" y="27" font-family="Poppins, Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#0A1F5C">GTCGlobal</text>
-  <text x="43" y="39" font-family="Inter, Arial, sans-serif" font-size="8.2" font-weight="600" letter-spacing="2.1" fill="#6B7280">MANPOWER SOLUTIONS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" fill="none">
+  <!-- Upper orbital swoosh -->
+  <path
+    d="M36 33C64 13 116 7 152 14C144 13 134 12.5 122 13.5C90 16 62 24 41 36.5L36 33Z"
+    fill="#FFFFFF"
+  />
+  <!-- Lower orbital swoosh wrapping right side -->
+  <path
+    d="M52 50C47 64 60 72 86 67C126 59 162 42 169 27C172 20 167 16 159 15C166 19 165 25 158 33C144 48 114 60 85 63.5C63 66 56 60 60 50.5L52 50Z"
+    fill="#FFFFFF"
+  />
+  <!-- Safety hardhat silhouette perched on upper right arc -->
+  <g transform="translate(135, 2)">
+    <path
+      d="M5 12C5 6.8 9.2 3 14.5 3C19.8 3 24 6.8 24 12H5Z"
+      fill="#FFFFFF"
+    />
+    <path
+      d="M12.2 3.3H16.8V8.5H12.2V3.3Z"
+      fill="#FFFFFF"
+    />
+    <rect x="2.5" y="11.8" width="24.5" height="2.4" rx="1.2" fill="#FFFFFF" />
+  </g>
+  <!-- Bold Italic GTC Wordmark -->
+  <text
+    x="108"
+    y="49"
+    text-anchor="middle"
+    font-family="Poppins, 'Plus Jakarta Sans', Arial, sans-serif"
+    font-size="37"
+    font-weight="800"
+    font-style="italic"
+    letter-spacing="-1.5"
+    fill="#FFFFFF"
+  >
+    GTC
+  </text>
+  <!-- Manpower Solutions Tagline -->
+  <text
+    x="110"
+    y="82"
+    text-anchor="middle"
+    font-family="Poppins, 'Plus Jakarta Sans', Arial, sans-serif"
+    font-size="16.5"
+    font-weight="600"
+    letter-spacing="0.3"
+    fill="#FFFFFF"
+  >
+    Manpower Solutions
+  </text>
 </svg>
