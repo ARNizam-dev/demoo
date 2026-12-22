@@ -24,9 +24,9 @@ export function Footer() {
                 <Image
                   src={SITE_INFO.logoPath}
                   alt={`${SITE_INFO.brandName} logo`}
-                  width={150}
-                  height={62}
-                  className="h-12 w-auto object-contain brightness-0 invert"
+                  width={260}
+                  height={180}
+                  className="h-20 w-auto object-contain sm:h-24"
                   onError={() => setLogoError(true)}
                 />
               ) : (

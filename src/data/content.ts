@@ -116,7 +116,7 @@ export interface CareerVacancy {
 export const SITE_INFO = {
   brandName: "GTCGlobal",
   brandTagline: "MANPOWER SOLUTIONS",
-  logoPath: "/images/logo.svg",
+  logoPath: "/images/Logo_White@4x.png",
   location: "Dubai, UAE",
   address: "Office 408, Business Bay Commercial Tower, Dubai, United Arab Emirates",
   phone: "+971 4 123 4567",

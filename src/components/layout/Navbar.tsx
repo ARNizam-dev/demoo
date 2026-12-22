@@ -53,9 +53,11 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-white/10 bg-[#030D1C]/95 text-white shadow-lg backdrop-blur-md"
-          : "bg-transparent text-white"
+        mobileOpen
+          ? "bg-[#030D1C] text-white shadow-lg"
+          : scrolled
+            ? "border-b border-white/10 bg-[#030D1C]/95 text-white shadow-lg backdrop-blur-md"
+            : "bg-transparent text-white"
       }`}
     >
       {/* Top Tier: Brand Logo + 3 Contact Info Blocks (collapses smoothly on scroll) */}
@@ -64,7 +66,7 @@ export function Navbar() {
           scrolled ? "hidden" : "block"
         }`}
       >
-        <div className="flex h-20 items-center justify-between gap-6 border-b border-white/15">
+        <div className="flex h-24 items-center justify-between gap-6 border-b border-white/15">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
@@ -75,9 +77,10 @@ export function Navbar() {
               <Image
                 src={SITE_INFO.logoPath}
                 alt={`${SITE_INFO.brandName} logo`}
-                width={155}
-                height={64}
-                className="h-11 w-auto object-contain brightness-0 invert sm:h-14"
+                width={260}
+                height={180}
+                priority
+                className="h-16 w-auto object-contain sm:h-20"
                 onError={() => setLogoError(true)}
               />
             ) : (
@@ -170,7 +173,9 @@ export function Navbar() {
       {/* Bottom Tier: Main Navigation Links + Sharp Navy/Blue Quote Button */}
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12"
+        className={`mx-auto h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 ${
+          scrolled ? "flex" : "hidden lg:flex"
+        }`}
       >
         {/* Compact logo when scrolled */}
         <div className="flex items-center gap-4">
@@ -181,9 +186,20 @@ export function Navbar() {
               className="mr-4 flex items-center gap-2"
               aria-label={SITE_INFO.brandName}
             >
-              <span className="font-sans text-lg font-bold tracking-wider text-white uppercase">
-                {SITE_INFO.brandName}
-              </span>
+              {!logoError ? (
+                <Image
+                  src={SITE_INFO.logoPath}
+                  alt={`${SITE_INFO.brandName} logo`}
+                  width={180}
+                  height={120}
+                  className="h-12 w-auto object-contain sm:h-14"
+                  onError={() => setLogoError(true)}
+                />
+              ) : (
+                <span className="font-sans text-lg font-bold tracking-wider text-white uppercase">
+                  {SITE_INFO.brandName}
+                </span>
+              )}
             </Link>
           )}
 
