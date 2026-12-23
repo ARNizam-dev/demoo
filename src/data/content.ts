@@ -139,7 +139,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/", active: true },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   {
     label: "Business Solutions",
     href: "/#services",
@@ -711,7 +711,7 @@ export const CTA_BANNER = {
 
 export const FOOTER_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   { label: "Manpower Solutions", href: "/#manpower-solutions" },
   { label: "Facilities Management", href: "/#facilities-management" },
   { label: "Projects", href: "/#projects" },
