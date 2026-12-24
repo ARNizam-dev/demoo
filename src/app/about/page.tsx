@@ -17,11 +17,9 @@ const raleway = Raleway({ subsets: ["latin"], display: "swap" });
 // Leave a path empty ("") to show a blank box
 const HERO_IMAGE = "/images/about-hero.jpg";
 const ABOUT_IMAGE = "/images/about-tower.jpg";
-const VIDEO_ID = ""; // YouTube video ID, e.g. the part after "watch?v="
-const GALLERY = ["", "", "", "", "", "", "", ""]; // gallery image paths
 const EXPLORE = [
-  { title: "Our Business Solutions", text: "Manpower and facilities management under one partner.", href: "/#services", image: "" },
-  { title: "Careers at GTCGlobal", text: "Join our teams on leading UAE projects.", href: "/careers", image: "" },
+  { title: "Our Business Solutions", text: "Manpower and facilities management under one partner.", href: "/#services", cta: "Explore Services", image: "/images/manpower.jpg" },
+  { title: "Careers at GTCGlobal", text: "Join our teams on leading UAE projects.", href: "/careers", cta: "View Openings", image: "/images/engineering_tech.jpg" },
 ];
 // Years are SAMPLES: replace with the company's real years
 const JOURNEY = [
@@ -37,11 +35,11 @@ const SOCIALS = [
   { label: "LinkedIn", Icon: Linkedin },
 ];
 
-/* ---------- EDIT HERE: 4 people ----------
+/* ---------- EDIT HERE: leaders ----------
    Photos: public/images/team/, then set photo: "/images/team/name.jpg" */
 const LEADERS = [
   {
-    name: "Ms. Fathima Gafoor",
+    name: "Ms. Fathima Marjan",
     role: "Managing Director",
     label: "Managing Director's Message",
     title: "Committed to Excellence",
@@ -59,22 +57,22 @@ const LEADERS = [
       "From the start, our strength has been a team that treats every client challenge as its own. We supply skilled people and dependable facility support so that your projects stay safe, compliant and on schedule. Our aim is simple: to be a partner you can rely on through every stage of a project. We listen carefully, respond quickly and stand behind the people we deploy, from manpower supply to facilities management.",
   },
   {
-    name: "Name Here",
-    role: "Operations Director",
-    label: "Operations Director's Message",
-    title: "Ready When You Are",
-    photo: "",
+    name: "Mr. Shammas Haris",
+    role: "Co-Founder & Director",
+    label: "Co-Founder & Director's Message",
+    title: "Building Trust Through Work",
+    photo: "/images/team/shammas-haris.jpg",
     message:
-      "Delivery is where trust is earned. Our operations team focuses on trade testing, quick mobilisation and close site coordination, so the right technician reaches the right site at the right time. We keep communication open with every client and every crew. When plans change on site, we adjust quickly, support our teams on the ground and make sure the work continues without unnecessary delay.",
+      "Our reputation is built on every site we serve. We focus on understanding what each client needs, sending people who are ready for the job and staying involved after they arrive. As we grow across the UAE, we want every partnership to rest on clear communication, fair dealing and work that we can be proud of.",
   },
   {
-    name: "Name Here",
-    role: "HSE & Quality Manager",
-    label: "HSE Manager's Message",
-    title: "Safety Comes First",
-    photo: "",
+    name: "Ms. Munazza Shammas",
+    role: "Managing Director",
+    label: "Managing Director's Message",
+    title: "People at the Centre",
+    photo: "/images/team/munazza-shammas.jpg",
     message:
-      "Every worker deserves to return home safely. Inductions, toolbox talks, proper PPE and regular audits are part of our daily routine, not an afterthought. We train our people to speak up when something looks unsafe, and our supervisors act on it. Quality and welfare go together with safety, because a supported workforce does better and more careful work.",
+      "Behind every project are people who deserve respect and support. We work to build teams that feel looked after, because that shows in the quality of their work. Our commitment to clients is just as clear: to listen, to plan carefully and to deliver what we promise, with safety and integrity at every step.",
   },
 ];
 
@@ -89,7 +87,7 @@ export default function AboutPage() {
   const renderLeader = (leader: (typeof LEADERS)[number], index: number) => {
     const photoRight = index % 2 === 1;
     return (
-      <Reveal key={leader.role} className={`mx-auto grid max-w-[1140px] items-center gap-10 px-6 py-10 ${photoRight ? "md:grid-cols-[1fr_340px]" : "md:grid-cols-[340px_1fr]"} md:gap-14`}>
+      <Reveal key={leader.name} className={`mx-auto grid max-w-[1140px] items-center gap-10 px-6 py-10 ${photoRight ? "md:grid-cols-[1fr_340px]" : "md:grid-cols-[340px_1fr]"} md:gap-14`}>
         <div className={`relative mx-auto w-full max-w-[340px] ${photoRight ? "md:order-2" : ""}`}>
           <div className={`absolute inset-0 translate-y-4 rounded-2xl bg-navy ${photoRight ? "translate-x-4" : "-translate-x-4"}`} aria-hidden="true" />
           <div className="relative isolate aspect-[4/5] overflow-hidden rounded-2xl bg-[#EEF2F7]">
@@ -181,17 +179,6 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* YouTube video */}
-          <Reveal className={`${WRAP} pb-24`}>
-            <div className="relative aspect-video w-full bg-navy-dark">
-              {VIDEO_ID ? (
-                <iframe className="absolute inset-0 h-full w-full" src={`https://www.youtube.com/embed/${VIDEO_ID}`} title="GTCGlobal company video" allowFullScreen />
-              ) : (
-                <span className="absolute left-1/2 top-1/2 flex h-14 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-red-600 text-2xl text-white">▶</span>
-              )}
-            </div>
-          </Reveal>
-
           {/* Journey */}
           <section className="py-32">
             <div className={WRAP}>
@@ -213,25 +200,6 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* Gallery */}
-          <section className={`${WRAP} py-16`}>
-            <div className="grid grid-cols-2 gap-x-20 gap-y-6 md:grid-cols-4">
-              {GALLERY.map((src, i) => (
-                <div key={i} className={`relative h-[280px] bg-[#E7E8E4] ${i % 2 ? "md:translate-y-10" : ""}`}>
-                  {src && <SafeImage src={src} alt="GTCGlobal work" fill sizes="(min-width: 768px) 320px, 50vw" className="object-cover" />}
-                </div>
-              ))}
-            </div>
-          </section>
-          <div className="py-20 text-center">
-            <Link href="/#projects" className="inline-flex items-center gap-4 text-base font-semibold text-[#111]">
-              View Gallery
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#111]">
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </span>
-            </Link>
-          </div>
-
           {/* Clients */}
           <section className="bg-surface py-24 text-center">
             <h2 className="text-2xl font-bold text-navy">Our Clients</h2>
@@ -245,15 +213,17 @@ export default function AboutPage() {
           </section>
 
           {/* Two large cards */}
-          <section className="grid gap-5 pt-24 md:grid-cols-2">
+          <section className={`${WRAP} grid gap-6 py-20 md:grid-cols-2`}>
             {EXPLORE.map((card) => (
-              <Link key={card.href} href={card.href} className="group relative flex min-h-[435px] flex-col justify-end overflow-hidden bg-navy-dark p-10 text-white lg:p-28">
-                {card.image && <SafeImage src={card.image} alt="" fill sizes="50vw" className="object-cover opacity-40" />}
+              <Link key={card.href} href={card.href} className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-navy-dark p-8 text-white shadow-card lg:p-12">
+                <SafeImage src={card.image} alt="" fill sizes="(min-width: 768px) 700px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030D1C] via-[#030D1C]/60 to-transparent" aria-hidden="true" />
                 <div className="relative">
-                  <h3 className="text-2xl font-bold">{card.title}</h3>
-                  <p className="mt-2 text-sm text-white/80">{card.text}</p>
-                  <span className="mt-4 flex items-center gap-2 text-sm font-semibold">
-                    View All <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span className="block h-1 w-12 rounded-full bg-[#2BA5F7] transition-all duration-300 group-hover:w-24" aria-hidden="true" />
+                  <h3 className="mt-5 text-2xl font-bold lg:text-3xl">{card.title}</h3>
+                  <p className="mt-3 max-w-md text-base leading-7 text-white/85">{card.text}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-navy">
+                    {card.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
