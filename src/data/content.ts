@@ -121,8 +121,8 @@ export const SITE_INFO = {
   address: "Office 408, Business Bay Commercial Tower, Dubai, United Arab Emirates",
   phone: "+971 4 123 4567",
   phoneHref: "tel:+97141234567",
-  whatsappNumber: "97141234567",
-  whatsappHref: "https://wa.me/97141234567",
+  whatsappNumber: "971502998347",
+  whatsappHref: "https://wa.me/971502998347",
   email: "info@gtcglobal.ae",
   emailHref: "mailto:info@gtcglobal.ae",
   copyright: "© 2026 GTCGlobal. All rights reserved.",
@@ -530,7 +530,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     scopeOfWork:
       "Supply of certified civil, mechanical, and electrical manpower alongside HSE safety officers supporting terminal infrastructure and utility works.",
     servicesProvided: ["Civil & Construction", "MEP Manpower", "Safety Officers"],
-    image: "/images/project-2.jpg",
+    image: "/images/airport.jpg",
     alt: "Al Maktoum Airport infrastructure and construction works in Dubai South",
   },
   {
@@ -543,7 +543,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     scopeOfWork:
       "Deployment of civil engineers, welders, pipe fitters, electricians, and skilled site crews for rail corridor civil works and station facilities.",
     servicesProvided: ["Civil Engineers", "Welders & Fabricators", "Electrical Manpower"],
-    image: "/images/project-3.jpg",
+    image: "/images/rail.jpg",
     alt: "Etihad Rail industrial infrastructure operations in the UAE",
   },
   {
@@ -556,7 +556,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     scopeOfWork:
       "Providing specialized MEP technicians, HVAC specialists, electricians, and safety supervision supporting station construction and transit systems.",
     servicesProvided: ["Mechanical & HVAC", "Electrical", "HSE Supervision"],
-    image: "/images/project-1.jpg",
+    image: "/images/metro.jpg",
     alt: "Dubai Metro Blue Line urban infrastructure project",
   },
 ];
