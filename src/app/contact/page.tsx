@@ -51,7 +51,7 @@ export default function ContactPage() {
           {/* Main Contact Grid */}
           <section className="bg-surface py-14 lg:py-20">
             <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:px-10">
-              {/* Left Column: Direct Contact Cards + Google Map */}
+              {/* Left Column: Direct Contact Cards */}
               <div className="space-y-6 lg:col-span-5">
                 <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
                   <h2 className="font-heading text-xl font-bold text-navy">
@@ -144,23 +144,6 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Google Maps Location */}
-                <div className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-card">
-                  <div className="border-b border-gray-100 px-5 py-3.5">
-                    <h3 className="font-heading text-sm font-bold text-navy">
-                      Google Maps Location — Dubai, UAE
-                    </h3>
-                  </div>
-                  <div className="h-64 w-full bg-gray-100">
-                    <iframe
-                      title="GTCGlobal Dubai Office Location"
-                      src="https://www.google.com/maps?q=Business+Bay,Dubai,UAE&output=embed"
-                      className="h-full w-full border-0"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
-                  </div>
-                </div>
               </div>
 
               {/* Right Column: Quotation & Business Enquiry Forms */}
