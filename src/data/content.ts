@@ -144,11 +144,11 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Business Solutions",
     href: "/#services",
     children: [
-      { label: "Manpower Solutions", href: "/#manpower-solutions" },
-      { label: "Facilities Management", href: "/#facilities-management" },
+      { label: "Manpower Solutions", href: "/services/manpower-solutions" },
+      { label: "Facilities Management", href: "/services/facilities-management" },
     ],
   },
-  { label: "Projects", href: "/#projects" },
+  { label: "Projects", href: "/projects" },
   { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -712,9 +712,9 @@ export const CTA_BANNER = {
 export const FOOTER_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Manpower Solutions", href: "/#manpower-solutions" },
-  { label: "Facilities Management", href: "/#facilities-management" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Manpower Solutions", href: "/services/manpower-solutions" },
+  { label: "Facilities Management", href: "/services/facilities-management" },
+  { label: "Projects", href: "/projects" },
   { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },
 ];

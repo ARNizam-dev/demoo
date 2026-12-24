@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Raleway } from "next/font/google";
-import { ArrowRight, Facebook, Globe, Instagram, Linkedin, Quote, Target, TrendingUp } from "lucide-react";
+import { ArrowRight, Facebook, Globe, Instagram, Linkedin, Target, TrendingUp } from "lucide-react";
 import { ABOUT_CONTENT, CLIENTS_PARTNERS_DATA } from "@/data/content";
 import { CTABanner } from "@/components/layout/CTABanner";
 import { Footer } from "@/components/layout/Footer";
@@ -87,25 +87,29 @@ export default function AboutPage() {
   const [mission, vision] = ABOUT_CONTENT.pillars;
 
   const renderLeader = (leader: (typeof LEADERS)[number], index: number) => {
-    const photoRight = index % 2 === 0;
+    const photoRight = index % 2 === 1;
     return (
-      <Reveal key={leader.role} className={`${WRAP} grid items-center gap-10 py-12 md:grid-cols-2 lg:gap-24`}>
-        <div className={`relative aspect-[61/87] w-full bg-[#E7E8E4] ${photoRight ? "max-w-[610px] md:order-2 md:justify-self-end" : "max-w-[510px]"}`}>
-          {leader.photo && (
-            <SafeImage src={leader.photo} alt={`${leader.name}, ${leader.role}`} fill sizes="(min-width: 768px) 610px, 100vw" className="object-cover object-top mix-blend-multiply" />
-          )}
+      <Reveal key={leader.role} className={`mx-auto grid max-w-[1140px] items-center gap-10 px-6 py-10 ${photoRight ? "md:grid-cols-[1fr_340px]" : "md:grid-cols-[340px_1fr]"} md:gap-14`}>
+        <div className={`relative mx-auto w-full max-w-[340px] ${photoRight ? "md:order-2" : ""}`}>
+          <div className={`absolute inset-0 translate-y-4 rounded-2xl bg-navy ${photoRight ? "translate-x-4" : "-translate-x-4"}`} aria-hidden="true" />
+          <div className="relative isolate aspect-[4/5] overflow-hidden rounded-2xl bg-[#EEF2F7]">
+            {leader.photo && (
+              <SafeImage src={leader.photo} alt={`${leader.name}, ${leader.role}`} fill sizes="340px" className="object-cover object-top mix-blend-multiply" />
+            )}
+          </div>
         </div>
-        <div className="relative">
-          <Quote className="absolute right-6 top-4 h-44 w-44 rotate-180 fill-[#F4F4F4] text-[#F4F4F4]" strokeWidth={0} aria-hidden="true" />
-          <div className="relative">
-            <p className={EYEBROW}>{leader.label}</p>
-            <h2 className={`${HEADING} max-w-[460px]`}>{leader.title}</h2>
-            <p className={`mt-9 ${BODY}`}>{leader.message}</p>
-            <p className="mt-8 text-2xl font-bold text-[#111]">{leader.name}</p>
-            <p className="mt-2 text-sm font-bold text-[#111]">{leader.role}</p>
-            <div className="mt-4 flex gap-3">
+        <div className="rounded-2xl border-t-4 border-[#2BA5F7] bg-white p-8 shadow-card lg:p-10">
+          <p className={EYEBROW}>{leader.label}</p>
+          <h2 className="mt-2 text-2xl font-bold text-navy lg:text-3xl">{leader.title}</h2>
+          <p className="mt-5 text-[15px] leading-8 text-muted">{leader.message}</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-5">
+            <div>
+              <p className="text-lg font-bold text-navy">{leader.name}</p>
+              <p className="text-sm font-semibold text-muted">{leader.role}</p>
+            </div>
+            <div className="flex gap-2">
               {SOCIALS.map(({ label, Icon }) => (
-                <a key={label} href="#" aria-label={`${leader.name} on ${label}`} className="flex h-8 w-8 items-center justify-center rounded-full border border-[#111] text-[#111]">
+                <a key={label} href="#" aria-label={`${leader.name} on ${label}`} className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-navy transition-colors hover:bg-navy hover:text-white">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
               ))}

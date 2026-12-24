@@ -80,7 +80,7 @@ export function Navbar() {
                 width={260}
                 height={180}
                 priority
-                className="h-16 w-auto object-contain sm:h-20"
+                className="h-20 w-auto object-contain sm:h-28"
                 onError={() => setLogoError(true)}
               />
             ) : (
@@ -106,19 +106,6 @@ export function Navbar() {
 
           {/* Right Contact Info Blocks (Desktop) */}
           <div className="hidden items-center gap-8 lg:flex">
-            <div className="flex items-center gap-3">
-              <MapPin
-                className="h-6 w-6 shrink-0 text-white/80 stroke-[1.5]"
-                aria-hidden="true"
-              />
-              <div className="leading-tight">
-                <p className="text-[11px] font-semibold text-white/90">
-                  Come &amp; visit us
-                </p>
-                <p className="text-xs text-white/75">Business Bay, Dubai, UAE</p>
-              </div>
-            </div>
-
             <Link
               href={SITE_INFO.phoneHref}
               className="flex items-center gap-3 transition-opacity hover:opacity-85"
@@ -192,7 +179,7 @@ export function Navbar() {
                   alt={`${SITE_INFO.brandName} logo`}
                   width={180}
                   height={120}
-                  className="h-12 w-auto object-contain sm:h-14"
+                  className="h-16 w-auto object-contain sm:h-[72px]"
                   onError={() => setLogoError(true)}
                 />
               ) : (
