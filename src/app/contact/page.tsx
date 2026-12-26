@@ -14,6 +14,7 @@ import { ALL_SERVICES, MANPOWER_ROLES, SITE_INFO } from "@/data/content";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { QuoteProvider } from "@/components/ui/QuoteModal";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 type FormMode = "quotation" | "enquiry";
@@ -32,19 +33,13 @@ export default function ContactPage() {
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">
-          {/* Dark Hero Header */}
-          <section className="bg-[#030D1C] pb-16 pt-28 text-white sm:pb-20 sm:pt-36">
-            <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2BA5F7]">
-                CONTACT GTCGLOBAL
-              </p>
-              <h1 className="mt-3 font-heading text-3xl font-bold leading-tight sm:text-5xl">
-                Let&apos;s Discuss Your Workforce &amp; Facility Requirements
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-                Reach our Dubai operations team directly by phone, WhatsApp, or
-                email—or submit a detailed quotation request below.
-              </p>
+          {/* Banner: change the image path below */}
+          <section className="relative bg-navy-dark pb-32 pt-56 text-white">
+            <SafeImage src="/images/banner-contact.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[center_75%] opacity-50" fallbackClassName="!bg-navy-dark" />
+            <div className="relative mx-auto max-w-[1240px] px-6 lg:px-10">
+              <p className="text-sm font-bold uppercase tracking-wider text-[#2BA5F7]">Contact GTCGlobal</p>
+              <h1 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-snug sm:text-5xl">Let&apos;s Discuss Your Workforce &amp; Facility Requirements</h1>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-white/80">Reach our Dubai operations team directly by phone, WhatsApp, or email, or submit a detailed quotation request below.</p>
             </div>
           </section>
 
@@ -143,7 +138,23 @@ export default function ContactPage() {
                     </div>
                   </div>
                 </div>
-
+                {/* Google Maps Location */}
+                <div className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-card">
+                  <div className="border-b border-gray-100 px-5 py-3.5">
+                    <h3 className="font-heading text-sm font-bold text-navy">
+                      Google Maps Location — Dubai, UAE
+                    </h3>
+                  </div>
+                  <div className="h-64 w-full bg-gray-100">
+                    <iframe
+                      title="GTCGlobal Dubai Office Location"
+                      src="https://www.google.com/maps?q=Business+Bay,Dubai,UAE&output=embed"
+                      className="h-full w-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Right Column: Quotation & Business Enquiry Forms */}

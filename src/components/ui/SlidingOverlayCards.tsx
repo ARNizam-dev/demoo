@@ -67,16 +67,12 @@ export function SlidingOverlayCards({
                   }`}
                 />
 
-                {/* GTCGlobal Navy / Ocean Blue Gradient Overlay (clears when active) */}
+                {/* Light bottom shade so the title stays readable (no blue tint) */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 transition-opacity duration-500 ${
-                    isActive ? "opacity-15" : "opacity-90"
+                  className={`absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent transition-opacity duration-500 ${
+                    isActive ? "opacity-0" : "opacity-100"
                   }`}
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(6, 20, 64, 0.72) 0%, rgba(10, 31, 92, 0.85) 55%, rgba(2, 132, 199, 0.78) 100%)",
-                  }}
                 />
 
                 {/* Resting Title (shown when card is not active) */}

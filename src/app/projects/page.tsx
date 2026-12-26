@@ -35,12 +35,12 @@ export default function ProjectsPage() {
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1 bg-surface">
-          {/* Hero */}
+          {/* Banner: change the image path below */}
           <section className="relative bg-navy-dark pb-32 pt-56 text-white">
-            <SafeImage src="/images/about-hero.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" fallbackClassName="!bg-navy-dark" />
+            <SafeImage src="/images/banner-projects.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" fallbackClassName="!bg-navy-dark" />
             <div className="relative mx-auto max-w-[1240px] px-6 lg:px-10">
               <p className="text-sm font-bold uppercase tracking-wider text-[#2BA5F7]">{PROJECTS_HEADER.label}</p>
-              <h1 className="mt-3 max-w-2xl font-heading text-3xl font-bold leading-snug sm:text-5xl">{PROJECTS_HEADER.heading}</h1>
+              <h1 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-snug sm:text-5xl">{PROJECTS_HEADER.heading}</h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-white/80">{PROJECTS_HEADER.description}</p>
             </div>
           </section>
