@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Clock, MapPin, Users, X } from "lucide-react";
-import { FEATURED_PROJECTS, PROJECTS_HEADER, type ProjectItem } from "@/data/content";
+import { ArrowRight, CheckCircle2, Clock, MapPin, Users, X } from "lucide-react";
+import { CLIENTS_PARTNERS_DATA, FEATURED_PROJECTS, PROJECTS_HEADER, type ProjectItem } from "@/data/content";
 import { CTABanner } from "@/components/layout/CTABanner";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -22,6 +22,23 @@ const STEPS = [
   { title: "Planning", text: "We match the right people and services." },
   { title: "Mobilisation", text: "Teams are inducted and deployed to site." },
   { title: "Support", text: "We stay involved until handover." },
+];
+
+const SECTORS = [
+  { title: "Infrastructure & Transport", text: "Manpower for airport, rail and metro works.", image: "/images/rail.jpg" },
+  { title: "Civil & Construction", text: "Engineers, supervisors and skilled site crews.", image: "/images/manpower-division.jpg" },
+  { title: "Mechanical & MEP", text: "HVAC, electrical, welding and pipe fitting trades.", image: "/images/service-mechanical.jpg" },
+  { title: "Onshore & Offshore Facilities", text: "Camp, catering, cleaning and maintenance teams.", image: "/images/service-offshore.jpg" },
+];
+const TRADES = [
+  "Civil Engineers", "Safety Officers", "Welders & Fabricators", "Pipe Fitters", "Electricians", "HVAC Specialists",
+  "MEP Technicians", "Camp Bosses & Coordinators", "Facility Maintenance Technicians", "Industrial Cleaners",
+];
+const SAFETY = [
+  "Site induction before deployment",
+  "PPE checks for every team",
+  "Regular toolbox talks",
+  "HSE supervision on site",
 ];
 
 export default function ProjectsPage() {
@@ -87,6 +104,50 @@ export default function ProjectsPage() {
             </div>
           </section>
 
+          {/* Sectors */}
+          <section className="mx-auto max-w-[1240px] px-6 py-16 lg:px-10">
+            <h2 className="text-center font-heading text-3xl font-bold text-navy">Sectors We Support</h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {SECTORS.map((sector) => (
+                <Reveal key={sector.title}>
+                  <div className="h-full overflow-hidden rounded-2xl bg-white shadow-card">
+                    <div className="relative h-44">
+                      <SafeImage src={sector.image} alt={sector.title} fill sizes="(min-width: 1024px) 300px, 100vw" className="object-cover" />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-heading text-lg font-bold text-navy">{sector.title}</h3>
+                      <p className="mt-2 text-sm leading-7 text-muted">{sector.text}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          {/* Trades and safety */}
+          <section className="bg-navy-dark py-16 text-white">
+            <div className="mx-auto grid max-w-[1240px] gap-12 px-6 lg:grid-cols-2 lg:px-10">
+              <div>
+                <h2 className="font-heading text-3xl font-bold">Trades We Deploy</h2>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {TRADES.map((trade) => (
+                    <span key={trade} className="rounded-full border border-white/20 px-4 py-2 text-sm">{trade}</span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h2 className="font-heading text-3xl font-bold">Safety On Every Site</h2>
+                <ul className="mt-8 space-y-4">
+                  {SAFETY.map((item) => (
+                    <li key={item} className="flex items-center gap-3">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2BA5F7]" aria-hidden="true" /> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
           {/* Process */}
           <section className="bg-white py-16">
             <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
@@ -100,6 +161,18 @@ export default function ProjectsPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </section>
+
+          {/* Clients */}
+          <section className="mx-auto max-w-[1240px] px-6 py-16 lg:px-10">
+            <h2 className="text-center font-heading text-3xl font-bold text-navy">Our Clients</h2>
+            <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {CLIENTS_PARTNERS_DATA.clients.map((client) => (
+                <div key={client.title} className="flex items-center justify-center rounded-xl border border-navy/10 bg-white px-4 py-6 text-center font-heading text-sm font-bold text-navy">
+                  {client.title}
+                </div>
+              ))}
             </div>
           </section>
 
