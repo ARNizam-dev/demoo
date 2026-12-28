@@ -16,6 +16,7 @@ import { CAREER_VACANCIES, type CareerVacancy } from "@/data/content";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { QuoteProvider } from "@/components/ui/QuoteModal";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 const CATEGORIES = [
@@ -67,20 +68,13 @@ export default function CareersPage() {
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">
-          {/* Dark Header */}
-          <section className="bg-[#030D1C] pb-16 pt-28 text-white sm:pb-20 sm:pt-36">
-            <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2BA5F7]">
-                CAREERS AT GTCGLOBAL
-              </p>
-              <h1 className="mt-3 font-heading text-3xl font-bold leading-tight sm:text-5xl">
-                Build Your Career Across UAE&apos;s Leading Projects
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-                Join our growing network of engineers, certified technicians,
-                HSE officers, and hospitality professionals working on landmark
-                industrial and commercial operations.
-              </p>
+          {/* Banner: change the image path below */}
+          <section className="relative bg-navy-dark pb-32 pt-56 text-white">
+            <SafeImage src="/images/banner-careers.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" fallbackClassName="!bg-navy-dark" />
+            <div className="relative mx-auto max-w-[1240px] px-6 lg:px-10">
+              <p className="text-sm font-bold uppercase tracking-wider text-[#2BA5F7]">Careers at GTCGlobal</p>
+              <h1 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-snug sm:text-5xl">Build Your Career Across UAE&apos;s Leading Projects</h1>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-white/80">Join our growing network of engineers, certified technicians, HSE officers, and hospitality professionals working on landmark industrial and commercial operations.</p>
             </div>
           </section>
 

@@ -243,7 +243,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
       "Electrical",
     ],
     href: "#manpower-solutions",
-    image: "/images/service-mechanical.jpg",
+    image: "/images/manpower-division.jpg",
     imageAlt: "Skilled engineering and technical manpower in the UAE",
   },
   {

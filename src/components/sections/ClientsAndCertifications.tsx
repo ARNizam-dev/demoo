@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { CLIENTS_PARTNERS_DATA } from "@/data/content";
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 type CredentialTab = "clients" | "partners" | "certifications" | "approvals";
@@ -25,6 +26,23 @@ const TABS: {
   { id: "certifications", label: "Our Certifications", icon: Award },
   { id: "approvals", label: "Our Approvals", icon: ShieldCheck },
 ];
+
+// Client logos: files in public/images/clients/
+// The name on the left must match the title in data/content.ts
+const CLIENT_LOGOS: Record<string, string> = {
+  "NOON": "/images/clients/01_noon.png",
+  "BINGHAATI": "/images/clients/02_binghaati.png",
+  "SOBHA": "/images/clients/03_sobha.png",
+  "DAMAC": "/images/clients/04_damac.png",
+  "MAPA LIMAK": "/images/clients/05_mapa_limak.png",
+  "CHINA HARBOUR": "/images/clients/06_china_harbour.png",
+  "CRCC": "/images/clients/07_crcc.png",
+  "AL FUTTAIM": "/images/clients/08_al_futtaim.png",
+  "EMIRATES GLASS INDUSTRY": "/images/clients/09_emirates_glass_industry.png",
+  "SPLASH": "/images/clients/10_splash.png",
+  "ZED MARK INTERIOR": "/images/clients/11_zed_mark_interior.png",
+  "TROJAN CONSTRUCTION HOLDING": "/images/clients/12_trojan_construction_holding.png",
+};
 
 const LOGO_SHOWCASE = [
   {
@@ -173,9 +191,15 @@ export function ClientsAndCertifications() {
 
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-tl-lg rounded-br-lg rounded-tr-sm rounded-bl-sm bg-gradient-to-br from-[#061440] to-[#0A1F5C] text-accent shadow-sm transition-colors duration-300 group-hover:from-[#0284C7] group-hover:to-[#0A1F5C] group-hover:text-white sm:h-11 sm:w-11 sm:rounded-tl-xl sm:rounded-br-xl">
-                          <ActiveIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-                        </span>
+                        {CLIENT_LOGOS[item.title] ? (
+                          <span className="relative block h-14 w-28 sm:h-20 sm:w-40">
+                            <SafeImage src={CLIENT_LOGOS[item.title]} alt={`${item.title} logo`} fill sizes="160px" className="object-contain object-left" />
+                          </span>
+                        ) : (
+                          <span className="flex h-8 w-8 items-center justify-center rounded-tl-lg rounded-br-lg rounded-tr-sm rounded-bl-sm bg-gradient-to-br from-[#061440] to-[#0A1F5C] text-accent shadow-sm transition-colors duration-300 group-hover:from-[#0284C7] group-hover:to-[#0A1F5C] group-hover:text-white sm:h-11 sm:w-11 sm:rounded-tl-xl sm:rounded-br-xl">
+                            <ActiveIcon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                          </span>
+                        )}
 
                         <span className="rounded-full border border-[#0284C7]/25 bg-[#0284C7]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#0284C7] sm:px-3 sm:py-1 sm:text-[10px]">
                           {item.badge}
