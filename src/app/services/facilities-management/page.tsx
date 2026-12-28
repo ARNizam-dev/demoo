@@ -43,35 +43,9 @@ export default function FacilitiesPage() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-[1240px] px-6 py-24 lg:px-10">
-            <h2 className="font-heading text-3xl font-bold text-navy sm:text-4xl">Our facility services</h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-6">
-              {FACILITIES_SERVICES.map((s, i) => (
-                <Link key={s.id} href={s.href} className={`group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-3xl bg-navy-dark p-7 text-white ${i % 4 === 0 || i % 4 === 3 ? "md:col-span-4" : "md:col-span-2"}`}>
-                  <SafeImage src={s.image} alt={s.imageAlt} fill sizes="(min-width: 768px) 800px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#030D1C] via-[#030D1C]/40 to-transparent" />
-                  <div className="relative">
-                    <h3 className="font-heading text-2xl font-bold">{s.title}</h3>
-                    <p className="mt-2 line-clamp-2 max-w-xl text-sm leading-6 text-white/80">{s.description}</p>
-                    <span className="mt-4 flex items-center gap-2 text-sm font-bold">View service <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
+          
 
-          <section className="bg-navy py-20 text-white">
-            <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
-              <h2 className="font-heading text-3xl font-bold">Everything under one contract</h2>
-              <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {division.serviceAreas.map((area) => (
-                  <li key={area} className="flex items-center gap-3 rounded-2xl bg-white/5 px-5 py-4 text-sm font-semibold">
-                    <Check className="h-5 w-5 shrink-0 text-[#2BA5F7]" aria-hidden="true" /> {area}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          
 
           {/* Each service in detail */}
           <section className="bg-surface py-20">
@@ -99,18 +73,7 @@ export default function FacilitiesPage() {
           </section>
 
           {/* How it works */}
-          <section className="mx-auto max-w-[1240px] px-6 py-20 lg:px-10">
-            <h2 className="text-center font-heading text-3xl font-bold text-navy">How we work</h2>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((step, i) => (
-                <motion.div key={step.title} className="rounded-2xl border-t-4 border-[#2BA5F7] bg-surface p-6" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6, delay: i * 0.15 }}>
-                  <span className="font-heading text-3xl font-bold text-navy/25">0{i + 1}</span>
-                  <h3 className="mt-3 font-heading text-lg font-bold text-navy">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">{step.text}</p>
-                </motion.div>
-              ))}
-            </div>
-          </section>
+          
 
           {/* Why us */}
           <section className="bg-navy-dark py-20 text-white">

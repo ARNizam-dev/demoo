@@ -34,3 +34,13 @@ body {
     animation: none;
   }
 }
+
+/* Reliable Project Partner section: white */
+section:has(.grid [class*="bg-white/"][class*="border"]) { background: #ffffff !important; }
+section:has(.grid [class*="bg-white/"][class*="border"]) h2,
+section:has(.grid [class*="bg-white/"][class*="border"]) h3 { color: #0b1f5c !important; }
+section:has(.grid [class*="bg-white/"][class*="border"]) p { color: #5b6472 !important; }
+section .grid [class*="bg-white/"][class*="border"] {
+  background: #f5f7fb !important;
+  border-color: #e3e8f2 !important;
+}

@@ -112,7 +112,7 @@ export default function AboutPage() {
               <div className="relative pl-6 pt-6">
                 <div className="absolute left-0 top-0 h-36 w-36 rounded-3xl bg-navy" aria-hidden="true" />
                 <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-surface shadow-card">
-                  <SafeImage src="/images/about-company.jpg" alt="Construction site" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
+                  <SafeImage src={ABOUT_CONTENT.image} alt={ABOUT_CONTENT.imageAlt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
                 </div>
               </div>
               <div>
@@ -150,20 +150,20 @@ export default function AboutPage() {
                       transition={{ duration: 0.7, ease: "easeOut" }}
                     >
                       <div className={`flex flex-col md:items-stretch ${right ? "md:flex-row-reverse" : "md:flex-row"}`}>
-                        {/* Photo with slanted blue shape and gold edge */}
-                        <div className="relative z-10 mx-auto h-[340px] w-full max-w-[380px] shrink-0 md:w-[380px]">
-                          <div className={`absolute inset-y-0 left-9 right-9 -skew-x-[14deg] rounded-3xl bg-[#D4A12A] ${right ? "-translate-x-1.5" : "translate-x-1.5"}`} aria-hidden="true" />
-                          <div className="absolute inset-y-0 left-9 right-9 -skew-x-[14deg] rounded-3xl bg-gradient-to-br from-[#0B2557] to-[#14427F]" aria-hidden="true" />
-                          <div className="absolute inset-0 overflow-hidden [clip-path:polygon(18%_0,99%_0,82%_100%,1%_100%)]">
-                            <div className="absolute bottom-0 left-[5%] right-[5%] top-4">
-                              <SafeImage src={leader.photo} alt={`${leader.name}, ${leader.role}`} fill sizes="700px" className="object-contain object-bottom" fallbackClassName="!bg-transparent" />
+                        {/* Straight frame with gold edge, white inside */}
+                        <div className="relative z-10 mx-auto h-[350px] w-full max-w-[330px] shrink-0 md:w-[330px]">
+                          <div className={`absolute inset-0 rounded-3xl bg-[#D4A12A] ${right ? "-translate-x-1.5" : "translate-x-1.5"}`} aria-hidden="true" />
+                          <div className="absolute inset-0 overflow-hidden rounded-3xl border border-navy/15 bg-white">
+                            {/* Zoom: the photo fills the box from side to side */}
+                            <div className="absolute left-0 right-0 top-3 h-[520px]">
+                              <SafeImage src={leader.photo} alt={`${leader.name}, ${leader.role}`} fill sizes="700px" className="object-contain object-top" fallbackClassName="!bg-transparent" />
                             </div>
                           </div>
                         </div>
                         {/* Message */}
-                        <div className={`relative flex-1 md:mt-2 ${right ? "md:-mr-16" : "md:-ml-16"}`}>
-                          <div className="absolute inset-y-0 left-6 right-6 -skew-x-[14deg] rounded-3xl bg-[#F1F4FA]" aria-hidden="true" />
-                          <div className={`relative px-10 py-6 ${right ? "md:pl-20 md:pr-24" : "md:pl-28 md:pr-14"}`}>
+                        <div className={`relative flex-1 md:mt-2 ${right ? "md:-mr-6" : "md:-ml-6"}`}>
+                          <div className="absolute inset-0 rounded-3xl bg-[#F1F4FA]" aria-hidden="true" />
+                          <div className={`relative px-10 py-6 ${right ? "md:pl-10 md:pr-16" : "md:pl-16 md:pr-10"}`}>
                             <h3 className="font-heading text-2xl font-bold text-[#0B1550]">{leader.name}</h3>
                             <p className="mt-1 text-base text-[#1565D8]">{leader.role}</p>
                             <span className="mt-3 block h-1 w-14 bg-[#D4A12A]" aria-hidden="true" />
@@ -218,18 +218,6 @@ export default function AboutPage() {
             </Reveal>
           </section>
 
-          {/* Stats */}
-          <section className="border-t border-navy/10 bg-white py-14">
-            <div className="mx-auto grid max-w-[1100px] grid-cols-2 gap-8 px-6 text-center md:grid-cols-4">
-              {STATS.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-heading text-4xl font-bold text-navy lg:text-5xl">{stat.value}</p>
-                  <p className="mt-2 text-sm font-semibold text-muted">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* Journey */}
           <section className="bg-surface py-24">
             <div className={WRAP}>
@@ -269,7 +257,17 @@ export default function AboutPage() {
             ))}
           </section>
 
-
+          {/* Stats */}
+          <section className="border-t border-navy/10 bg-white py-14">
+            <div className="mx-auto grid max-w-[1100px] grid-cols-2 gap-8 px-6 text-center md:grid-cols-4">
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-heading text-4xl font-bold text-navy lg:text-5xl">{stat.value}</p>
+                  <p className="mt-2 text-sm font-semibold text-muted">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
           {/* Leader message popup */}
           {selected && (
