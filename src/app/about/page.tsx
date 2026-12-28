@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -38,7 +38,7 @@ const SOCIALS = [
 ];
 
 /* ---------- EDIT HERE: leaders ----------
-   Photos: public/images/team/, then set photo: "/images/team/name-v2.png" */
+   Photos: public/images/team/, then set photo: "/images/team/name.jpg" */
 const LEADERS = [
   {
     name: "Mr. Marjan Marzook",
@@ -112,7 +112,7 @@ export default function AboutPage() {
               <div className="relative pl-6 pt-6">
                 <div className="absolute left-0 top-0 h-36 w-36 rounded-3xl bg-navy" aria-hidden="true" />
                 <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-surface shadow-card">
-                  <SafeImage src={ABOUT_CONTENT.image} alt={ABOUT_CONTENT.imageAlt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
+                  <SafeImage src="/images/about-company.jpg" alt="Construction site" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
                 </div>
               </div>
               <div>
@@ -151,12 +151,11 @@ export default function AboutPage() {
                     >
                       <div className={`flex flex-col md:items-stretch ${right ? "md:flex-row-reverse" : "md:flex-row"}`}>
                         {/* Photo with slanted blue shape and gold edge */}
-                        <div className="relative z-10 mx-auto h-[265px] w-full max-w-[380px] shrink-0 md:w-[380px]">
+                        <div className="relative z-10 mx-auto h-[340px] w-full max-w-[380px] shrink-0 md:w-[380px]">
                           <div className={`absolute inset-y-0 left-9 right-9 -skew-x-[14deg] rounded-3xl bg-[#D4A12A] ${right ? "-translate-x-1.5" : "translate-x-1.5"}`} aria-hidden="true" />
                           <div className="absolute inset-y-0 left-9 right-9 -skew-x-[14deg] rounded-3xl bg-gradient-to-br from-[#0B2557] to-[#14427F]" aria-hidden="true" />
-                          {/* Photo is not skewed, so it stays sharp */}
                           <div className="absolute inset-0 overflow-hidden [clip-path:polygon(18%_0,99%_0,82%_100%,1%_100%)]">
-                            <div className="absolute -bottom-20 left-0 right-0 top-4">
+                            <div className="absolute bottom-0 left-[5%] right-[5%] top-4">
                               <SafeImage src={leader.photo} alt={`${leader.name}, ${leader.role}`} fill sizes="700px" className="object-contain object-bottom" fallbackClassName="!bg-transparent" />
                             </div>
                           </div>
@@ -166,11 +165,11 @@ export default function AboutPage() {
                           <div className="absolute inset-y-0 left-6 right-6 -skew-x-[14deg] rounded-3xl bg-[#F1F4FA]" aria-hidden="true" />
                           <div className={`relative px-10 py-6 ${right ? "md:pl-20 md:pr-24" : "md:pl-28 md:pr-14"}`}>
                             <h3 className="font-heading text-2xl font-bold text-[#0B1550]">{leader.name}</h3>
-                            <p className="mt-1 text-base text-muted">{leader.role}</p>
+                            <p className="mt-1 text-base text-[#1565D8]">{leader.role}</p>
                             <span className="mt-3 block h-1 w-14 bg-[#D4A12A]" aria-hidden="true" />
                             <div className="mt-4 flex gap-4">
                               <span className="font-serif text-6xl leading-[0.8] text-navy/40" aria-hidden="true">&ldquo;</span>
-                              <p className="text-[15px] leading-7 text-[#1f2937]">{leader.quote}</p>
+                              <p className="text-[15px] leading-7 text-[#1D4E9E]">{leader.quote}</p>
                             </div>
                             <button type="button" onClick={() => setSelected(leader)} className="group ml-10 mt-3 flex items-center gap-2 text-sm font-bold text-[#0B1550]">
                               Read More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -219,6 +218,18 @@ export default function AboutPage() {
             </Reveal>
           </section>
 
+          {/* Stats */}
+          <section className="border-t border-navy/10 bg-white py-14">
+            <div className="mx-auto grid max-w-[1100px] grid-cols-2 gap-8 px-6 text-center md:grid-cols-4">
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-heading text-4xl font-bold text-navy lg:text-5xl">{stat.value}</p>
+                  <p className="mt-2 text-sm font-semibold text-muted">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
           {/* Journey */}
           <section className="bg-surface py-24">
             <div className={WRAP}>
@@ -258,17 +269,7 @@ export default function AboutPage() {
             ))}
           </section>
 
-          {/* Stats */}
-          <section className="border-t border-navy/10 bg-white py-14">
-            <div className="mx-auto grid max-w-[1100px] grid-cols-2 gap-8 px-6 text-center md:grid-cols-4">
-              {STATS.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-heading text-4xl font-bold text-navy lg:text-5xl">{stat.value}</p>
-                  <p className="mt-2 text-sm font-semibold text-muted">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+
 
           {/* Leader message popup */}
           {selected && (

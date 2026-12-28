@@ -26,7 +26,7 @@ export function Footer() {
                   alt={`${SITE_INFO.brandName} logo`}
                   width={260}
                   height={180}
-                  className="h-20 w-auto object-contain sm:h-24"
+                  className="h-28 w-auto object-contain sm:h-32"
                   onError={() => setLogoError(true)}
                 />
               ) : (
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer Quick Links">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium">
+            <ul className="flex flex-col gap-2.5 text-xs font-medium">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
@@ -83,7 +83,15 @@ export function Footer() {
         </Reveal>
 
         <div className="pt-6 text-center text-xs text-white/60">
-          {SITE_INFO.copyright}
+          © All Rights Reserved | Developed by{" "}
+          <a
+            href="https://www.mostech.ae/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-white underline-offset-4 hover:underline"
+          >
+            Mostech
+          </a>
         </div>
       </div>
     </footer>
