@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import {
+  Anchor,
+  ArrowRight,
+  Shield,
+  Sparkles,
+  Utensils,
+} from "lucide-react";
 import { BUSINESS_DIVISIONS, FACILITIES_SERVICES } from "@/data/content";
 import { CTABanner } from "@/components/layout/CTABanner";
 import { Footer } from "@/components/layout/Footer";
@@ -17,19 +23,31 @@ export default function FacilitiesPage() {
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1 bg-white">
-          <section className="bg-gradient-to-b from-[#030D1C] to-[#0A1F5C] px-6 pt-56 text-center">
-            <p className="text-sm font-semibold text-[#2BA5F7]">{division.title}</p>
-            <h1 className="mx-auto mt-4 max-w-4xl font-heading text-4xl font-bold leading-tight text-white sm:text-6xl">Clean, secure and well managed spaces</h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/75">{division.description}</p>
-            <Link href="/contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-bold text-navy">
-              Get a site visit <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <div className="relative mx-auto mt-14 h-72 max-w-[1240px] translate-y-12 overflow-hidden rounded-3xl shadow-card sm:h-[480px]">
-              <SafeImage src="/images/facility.jpg" alt="Managed facility" fill priority sizes="1240px" className="object-cover" />
+          {/* Banner (matches Careers & Contact pages) */}
+          <section className="relative bg-navy-dark pb-32 pt-56 text-white">
+            <SafeImage
+              src="/images/facility.jpg"
+              alt="Managed facility"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-40"
+              fallbackClassName="!bg-navy-dark"
+            />
+            <div className="relative mx-auto max-w-[1240px] px-6 lg:px-10">
+              <p className="text-sm font-bold uppercase tracking-wider text-[#2BA5F7]">
+                {division.title}
+              </p>
+              <h1 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-snug sm:text-5xl">
+                Clean, secure and well managed spaces
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-white/80">
+                {division.description}
+              </p>
             </div>
           </section>
 
-          <section className="mx-auto max-w-[1240px] px-6 pb-24 pt-36 lg:px-10">
+          <section className="mx-auto max-w-[1240px] px-6 py-20 lg:px-10">
             <h2 className="font-heading text-3xl font-bold text-navy sm:text-4xl">Our facility services</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-6">
               {FACILITIES_SERVICES.map((s, i) => (
@@ -46,16 +64,65 @@ export default function FacilitiesPage() {
             </div>
           </section>
 
-          <section className="bg-navy py-20 text-white">
+          <section className="border-t border-navy/10 bg-surface py-20 lg:py-24">
             <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
-              <h2 className="font-heading text-3xl font-bold">Everything under one contract</h2>
-              <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {division.serviceAreas.map((area) => (
-                  <li key={area} className="flex items-center gap-3 rounded-2xl bg-white/5 px-5 py-4 text-sm font-semibold">
-                    <Check className="h-5 w-5 shrink-0 text-[#2BA5F7]" aria-hidden="true" /> {area}
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="max-w-xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0284C7]">
+                    INTEGRATED FACILITIES
+                  </p>
+                  <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-navy-dark sm:text-4xl">
+                    Everything under one contract
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    Streamlined operations, single point of contact, and
+                    consistent quality across every facility discipline.
+                  </p>
+                </div>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex w-fit items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#0284C7]"
+                >
+                  <span>Request Proposal</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {division.serviceAreas.map((area, idx) => {
+                  const icons = [Sparkles, Utensils, Shield, Anchor];
+                  const descriptions = [
+                    "Daily commercial cleaning, deep sanitization, and executive housekeeping.",
+                    "Trained hotel staff, F&B service teams, and front office guest relations.",
+                    "24/7 access control, CCTV monitoring, and routine building maintenance.",
+                    "Camp management, catering, and technical support for remote energy sites.",
+                  ];
+                  const Icon = icons[idx % icons.length];
+                  return (
+                    <div
+                      key={area}
+                      className="group flex flex-col justify-between rounded-2xl border border-navy/10 bg-white p-6 shadow-subtle transition-all duration-300 hover:-translate-y-1 hover:border-[#0284C7]/45 hover:shadow-subtle-2"
+                    >
+                      <div>
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-accent transition-colors duration-300 group-hover:bg-[#0284C7] group-hover:text-white">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <h3 className="mt-5 font-heading text-base font-bold leading-snug text-navy-dark">
+                          {area}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed text-muted">
+                          {descriptions[idx % descriptions.length]}
+                        </p>
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="mt-5 h-[2px] w-10 bg-[#0284C7]/35 transition-all duration-300 group-hover:w-full group-hover:bg-[#0284C7]"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </section>
 

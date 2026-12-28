@@ -1,4 +1,4 @@
-export interface NavSubItem {
+﻿export interface NavSubItem {
   label: string;
   href: string;
 }
@@ -243,7 +243,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
       "Electrical",
     ],
     href: "#manpower-solutions",
-    image: "/images/manpower-division.jpg",
+    image: "/images/service-mechanical.jpg",
     imageAlt: "Skilled engineering and technical manpower in the UAE",
   },
   {
@@ -358,8 +358,8 @@ export const MANPOWER_SERVICES: ServiceItem[] = [
       "Pipe Fitters",
       "Welders & Fabricators",
     ],
-    image: "/images/service-mechanical.jpg",
-    imageAlt: "Mechanical technician inspecting industrial piping",
+    image: "/images/mechanicall.jpg",
+    imageAlt: "Mechanical technician working on industrial equipment",
     icon: "cog",
     href: "/services/mechanical",
   },

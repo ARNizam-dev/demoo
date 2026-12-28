@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Facebook, Globe, Instagram, Linkedin, Target, TrendingUp, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Eye, Facebook, Globe, Instagram, Linkedin, Target, X } from "lucide-react";
 import { ABOUT_CONTENT } from "@/data/content";
 import { CTABanner } from "@/components/layout/CTABanner";
 import { Footer } from "@/components/layout/Footer";
@@ -12,11 +13,9 @@ import { QuoteProvider } from "@/components/ui/QuoteModal";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
-// Leave a path empty ("") to show a blank box
-const ABOUT_IMAGE = "/images/about-tower.jpg";
 const EXPLORE = [
-  { title: "Our Business Solutions", text: "Manpower and facilities management under one partner.", href: "/#services", cta: "Explore Services", image: "/images/manpower.jpg" },
-  { title: "Careers at GTCGlobal", text: "Join our teams on leading UAE projects.", href: "/careers", cta: "View Openings", image: "/images/engineering_tech.jpg" },
+  { title: "Our Business Solutions", text: "Manpower and facilities management under one partner.", href: "/#services", cta: "Explore Services", image: "/images/metro.jpg" },
+  { title: "Careers at GTCGlobal", text: "Join our teams on leading UAE projects.", href: "/careers", cta: "View Openings", image: "/images/banner-careers.jpg" },
 ];
 // Years are SAMPLES: replace with the company's real years
 const JOURNEY = [
@@ -25,8 +24,6 @@ const JOURNEY = [
   { step: "2024", title: "Proven Delivery", text: "Over 5+ years we have supported 100+ completed projects." },
   { step: "2026", title: "Today", text: "500+ skilled professionals and 20+ ongoing projects across the Emirates." },
 ];
-// Change this path to use another Vision & Mission photo
-const VISION_IMAGE = "/images/engineering_tech.jpg";
 const STATS = [
   { value: "5+", label: "Years of Experience" },
   { value: "100+", label: "Completed Projects" },
@@ -41,41 +38,45 @@ const SOCIALS = [
 ];
 
 /* ---------- EDIT HERE: leaders ----------
-   Photos: public/images/team/, then set photo: "/images/team/name.jpg" */
+   Photos: public/images/team/, then set photo: "/images/team/name-v2.png" */
 const LEADERS = [
   {
     name: "Mr. Marjan Marzook",
+    quote: "At GTCGlobal, our focus is to build long-term value through trust, innovation, and strong partnerships. We are committed to delivering quality solutions that help our clients grow and succeed.",
     role: "Co-Founder & Director",
     label: "Co-Founder & Director's Message",
     title: "Honest Service, Lasting Results",
-    photo: "/images/team/marjan-marzook.jpg",
+    photo: "/images/team/marjan-marzook-v2.png",
     message:
       "From the start, our strength has been a team that treats every client challenge as its own. We supply skilled people and dependable facility support so that your projects stay safe, compliant and on schedule. Our aim is simple: to be a partner you can rely on through every stage of a project. We listen carefully, respond quickly and stand behind the people we deploy, from manpower supply to facilities management.",
   },
   {
     name: "Mr. Shammas Haris",
+    quote: "We believe in creating practical, reliable, and future-ready solutions. Our goal is to continuously innovate and provide meaningful impact to our customers, partners, and communities.",
     role: "Co-Founder & Director",
     label: "Co-Founder & Director's Message",
     title: "Building Trust Through Work",
-    photo: "/images/team/shammas-haris.jpg",
+    photo: "/images/team/shammas-haris-v2.png",
     message:
       "Our reputation is built on every site we serve. We focus on understanding what each client needs, sending people who are ready for the job and staying involved after they arrive. As we grow across the UAE, we want every partnership to rest on clear communication, fair dealing and work that we can be proud of.",
   },
   {
     name: "Ms. Fathima Marjan",
+    quote: "People, technology, and a shared purpose drive our growth. We work closely with our teams and clients to create solutions that are efficient, user-focused, and sustainable for the future.",
     role: "Managing Director",
     label: "Managing Director's Message",
     title: "Committed to Excellence",
-    photo: "/images/team/fathima-gafoor.jpg",
+    photo: "/images/team/fathima-gafoor-v2.png",
     message:
       "We believe good service begins with listening. We study what each project needs, plan the right workforce and stay accountable from mobilisation to handover. We would be proud to be your partner. Our objective is to bring together careful planning and a client-first approach so that every business we serve can reach its goals. We look for practical solutions, review them closely and keep improving the way we work.",
   },
   {
     name: "Ms. Munazza Shammas",
+    quote: "Our commitment is to deliver excellence in everything we do — from customer service to project execution. We aim to build lasting relationships based on transparency, quality, and mutual success.",
     role: "Managing Director",
     label: "Managing Director's Message",
     title: "People at the Centre",
-    photo: "/images/team/munazza-shammas.jpg",
+    photo: "/images/team/munazza-shammas-v2.png",
     message:
       "Behind every project are people who deserve respect and support. We work to build teams that feel looked after, because that shows in the quality of their work. Our commitment to clients is just as clear: to listen, to plan carefully and to deliver what we promise, with safety and integrity at every step.",
   },
@@ -105,78 +106,117 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* About company */}
-          <Reveal className={`${WRAP} grid items-center gap-10 py-24 md:grid-cols-[480px_1fr] max-lg:md:grid-cols-2`}>
-            <div className="relative aspect-[5/4] w-full bg-[#E7E8E4]">
-              {ABOUT_IMAGE && <SafeImage src={ABOUT_IMAGE} alt="GTCGlobal" fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />}
-            </div>
-            <div>
-              <h2 className={HEADING}>About GTCGlobal</h2>
-              <p className={`mt-6 ${BODY}`}>
-                {ABOUT_CONTENT.history} GTCGlobal is a single point of contact for workforce supply and facility support. We serve energy,
-                construction, hospitality and commercial clients with trained people, clear processes and a strong
-                safety culture. Our team includes experienced people who understand the difficulties that come up when running a project or a facility. We make it our job to deliver practical answers, so that you can concentrate on growing your business while we take care of the workforce and the site support behind it.
-              </p>
-            </div>
-          </Reveal>
+          {/* Who we are */}
+          <section className="bg-white py-24">
+            <Reveal className="mx-auto grid max-w-[1360px] items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
+              <div className="relative pl-6 pt-6">
+                <div className="absolute left-0 top-0 h-36 w-36 rounded-3xl bg-navy" aria-hidden="true" />
+                <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-surface shadow-card">
+                  <SafeImage src={ABOUT_CONTENT.image} alt={ABOUT_CONTENT.imageAlt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
+                </div>
+              </div>
+              <div>
+                <p className="text-base font-bold uppercase tracking-wider text-navy">Who We Are</p>
+                <h2 className={HEADING}>Manpower and facilities, handled by one team.</h2>
+                <span className="mt-6 block h-1.5 w-28 rounded-full bg-navy" aria-hidden="true" />
+                <p className={`mt-8 ${BODY}`}>{ABOUT_CONTENT.description} {ABOUT_CONTENT.history}</p>
+              </div>
+            </Reveal>
+          </section>
 
-          {/* Vision & Mission: one box, text left, image right */}
-          <section className="bg-surface py-24">
+          {/* Leadership messages */}
+          <section className="overflow-hidden bg-white py-20">
+            <div className="mx-auto max-w-[1100px] px-6">
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-4">
+                  <span className="h-0.5 w-20 bg-[#0B1F5C]/30" aria-hidden="true" />
+                  <p className="text-lg font-semibold uppercase tracking-[0.35em] text-[#0B1F5C]">Leadership</p>
+                  <span className="h-0.5 w-20 bg-[#0B1F5C]/30" aria-hidden="true" />
+                </div>
+                <h2 className="mt-3 font-heading text-3xl font-bold text-[#0B1550] lg:text-[42px]">Messages from Our Leadership</h2>
+                <p className="mt-4 text-base text-muted lg:text-lg">Hear from the leaders who drive the vision, values, and growth of GTCGlobal.</p>
+                <span className="mx-auto mt-6 block h-1 w-24 rounded-full bg-[#D4A12A]" aria-hidden="true" />
+              </div>
+
+              <div className="mt-14 space-y-10">
+                {LEADERS.map((leader, i) => {
+                  const right = i % 2 === 1; // photo on the right for every second leader
+                  return (
+                    <motion.div
+                      key={leader.name}
+                      initial={{ opacity: 0, y: 70 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 0.7, ease: "easeOut" }}
+                    >
+                      <div className={`flex flex-col md:items-stretch ${right ? "md:flex-row-reverse" : "md:flex-row"}`}>
+                        {/* Photo with slanted blue shape and gold edge */}
+                        <div className="relative z-10 mx-auto h-[265px] w-full max-w-[380px] shrink-0 md:w-[380px]">
+                          <div className={`absolute inset-y-0 left-9 right-9 -skew-x-[14deg] rounded-3xl bg-[#D4A12A] ${right ? "-translate-x-1.5" : "translate-x-1.5"}`} aria-hidden="true" />
+                          <div className="absolute inset-y-0 left-9 right-9 -skew-x-[14deg] rounded-3xl bg-gradient-to-br from-[#0B2557] to-[#14427F]" aria-hidden="true" />
+                          {/* Photo is not skewed, so it stays sharp */}
+                          <div className="absolute inset-0 overflow-hidden [clip-path:polygon(18%_0,99%_0,82%_100%,1%_100%)]">
+                            <div className="absolute -bottom-20 left-0 right-0 top-4">
+                              <SafeImage src={leader.photo} alt={`${leader.name}, ${leader.role}`} fill sizes="700px" className="object-contain object-bottom" fallbackClassName="!bg-transparent" />
+                            </div>
+                          </div>
+                        </div>
+                        {/* Message */}
+                        <div className={`relative flex-1 md:mt-2 ${right ? "md:-mr-16" : "md:-ml-16"}`}>
+                          <div className="absolute inset-y-0 left-6 right-6 -skew-x-[14deg] rounded-3xl bg-[#F1F4FA]" aria-hidden="true" />
+                          <div className={`relative px-10 py-6 ${right ? "md:pl-20 md:pr-24" : "md:pl-28 md:pr-14"}`}>
+                            <h3 className="font-heading text-2xl font-bold text-[#0B1550]">{leader.name}</h3>
+                            <p className="mt-1 text-base text-muted">{leader.role}</p>
+                            <span className="mt-3 block h-1 w-14 bg-[#D4A12A]" aria-hidden="true" />
+                            <div className="mt-4 flex gap-4">
+                              <span className="font-serif text-6xl leading-[0.8] text-navy/40" aria-hidden="true">&ldquo;</span>
+                              <p className="text-[15px] leading-7 text-[#1f2937]">{leader.quote}</p>
+                            </div>
+                            <button type="button" onClick={() => setSelected(leader)} className="group ml-10 mt-3 flex items-center gap-2 text-sm font-bold text-[#0B1550]">
+                              Read More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* Vision & Mission: slim banner */}
+          <section className="bg-white py-24">
             <Reveal className="mx-auto max-w-[1240px] px-6 lg:px-10">
-              <div className="grid overflow-hidden rounded-3xl bg-white shadow-card lg:grid-cols-2">
-                <div className="p-8 lg:p-14">
-                  <p className={EYEBROW}>Vision &amp; Mission</p>
-                  <h2 className={HEADING}>Where we are going, and how.</h2>
-                  <div className="mt-8 divide-y divide-navy/10">
+              <div className="relative overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-r from-[#EEF5FF] to-white p-8 shadow-card lg:p-12">
+                <svg viewBox="0 0 240 160" className="pointer-events-none absolute bottom-0 right-0 hidden h-40 w-60 text-[#2BA5F7]/15 lg:block" fill="currentColor" aria-hidden="true">
+                  <path d="M0 160V120h22v40zm28 0V95h18v65zm24 0V70h16v90zm22 0v-55h24v55zm30 0V55l8-12 8 12v105zm22 0V40l6-40 6 40v120zm18 0V80h22v80zm28 0V60h18v100zm24 0v-70h22v70z" />
+                </svg>
+                <div className="relative grid gap-10 lg:grid-cols-[320px_1fr] lg:items-center">
+                  <div className="lg:border-r lg:border-navy/10 lg:pr-10">
+                    <p className={EYEBROW}>Our Vision &amp; Mission</p>
+                    <h2 className="mt-3 font-heading text-3xl font-bold leading-snug text-navy">Where we are going, and how.</h2>
+                    <span className="mt-5 block h-1 w-16 rounded-full bg-[#1565D8]" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-8 lg:pr-44">
                     {[
-                      { name: "Our Vision", Icon: Target, text: vision.description },
-                      { name: "Our Mission", Icon: TrendingUp, text: mission.description },
+                      { name: "Our Vision", Icon: Eye, text: vision.description },
+                      { name: "Our Mission", Icon: Target, text: mission.description },
                     ].map(({ name, Icon, text }) => (
-                      <div key={name} className="flex gap-5 py-7">
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy text-white">
+                      <div key={name} className="flex gap-5">
+                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0B1F5C] text-white">
                           <Icon className="h-6 w-6" aria-hidden="true" />
                         </span>
                         <div>
-                          <h3 className="font-heading text-xl font-bold text-navy">{name}</h3>
-                          <p className="mt-2 text-[15px] leading-8 text-muted">{text}</p>
+                          <h3 className="font-heading text-lg font-bold text-navy">{name}</h3>
+                          <p className="mt-1 text-[15px] leading-7 text-muted">{text}</p>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="relative min-h-[320px] bg-navy-dark">
-                  <SafeImage src={VISION_IMAGE} alt="GTCGlobal team at work" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
-                </div>
               </div>
             </Reveal>
-          </section>
-
-          {/* Leadership */}
-          <section className="bg-white py-24">
-            <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
-              <div className="text-center">
-                <p className={EYEBROW}>Leadership</p>
-                <h2 className={HEADING}>The People Who Lead GTCGlobal</h2>
-              </div>
-              <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {LEADERS.map((leader) => (
-                  <Reveal key={leader.name}>
-                    <button type="button" onClick={() => setSelected(leader)} className="group block w-full overflow-hidden rounded-2xl border border-navy/10 bg-white text-left shadow-card transition-transform duration-300 hover:-translate-y-2">
-                      <div className="relative aspect-[4/5] bg-surface">
-                        <SafeImage src={leader.photo} alt={`${leader.name}, ${leader.role}`} fill sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
-                      </div>
-                      <div className="border-t-4 border-[#2BA5F7] p-5">
-                        <h3 className="font-heading text-lg font-bold text-navy">{leader.name}</h3>
-                        <p className="mt-1 text-sm text-muted">{leader.role}</p>
-                        <span className="mt-4 flex items-center gap-2 text-sm font-bold text-navy">
-                          Read More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                        </span>
-                      </div>
-                    </button>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
           </section>
 
           {/* Journey */}
@@ -205,7 +245,7 @@ export default function AboutPage() {
             {EXPLORE.map((card) => (
               <Link key={card.href} href={card.href} className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-navy-dark p-8 text-white shadow-card lg:p-12">
                 <SafeImage src={card.image} alt="" fill sizes="(min-width: 768px) 700px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030D1C] via-[#030D1C]/60 to-transparent" aria-hidden="true" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030D1C] via-[#030D1C]/35 to-transparent" aria-hidden="true" />
                 <div className="relative">
                   <span className="block h-1 w-12 rounded-full bg-[#2BA5F7] transition-all duration-300 group-hover:w-24" aria-hidden="true" />
                   <h3 className="mt-5 text-2xl font-bold lg:text-3xl">{card.title}</h3>

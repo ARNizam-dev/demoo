@@ -19,17 +19,27 @@ export default function ManpowerPage() {
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1 bg-white">
-          <section className="grid bg-navy-dark text-white lg:grid-cols-2">
-            <div className="flex flex-col justify-center px-6 pb-20 pt-56 lg:pl-[max(2.5rem,calc((100vw-1240px)/2))] lg:pr-16">
-              <p className="text-sm font-semibold text-[#2BA5F7]">{division.title}</p>
-              <h1 className="mt-4 font-heading text-4xl font-bold leading-tight sm:text-6xl">Skilled people. Site ready.</h1>
-              <p className="mt-6 max-w-lg text-base leading-8 text-white/70">{division.description}</p>
-              <Link href="/contact" className="mt-9 inline-flex w-fit items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-bold text-navy">
-                Request manpower <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="relative min-h-[360px]">
-              <SafeImage src="/images/manpower.jpg" alt="GTCGlobal workforce" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          {/* Banner (matches Careers & Contact pages) */}
+          <section className="relative bg-navy-dark pb-32 pt-56 text-white">
+            <SafeImage
+              src="/images/manpower.jpg"
+              alt="GTCGlobal workforce"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-40"
+              fallbackClassName="!bg-navy-dark"
+            />
+            <div className="relative mx-auto max-w-[1240px] px-6 lg:px-10">
+              <p className="text-sm font-bold uppercase tracking-wider text-[#2BA5F7]">
+                {division.title}
+              </p>
+              <h1 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-snug sm:text-5xl">
+                Skilled people. Site ready.
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-white/80">
+                {division.description}
+              </p>
             </div>
           </section>
 
