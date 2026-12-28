@@ -1,5 +1,6 @@
 "use client";
 
+import { CareerBenefits } from "@/components/sections/CareerBenefits";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, FileUp, Send } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
@@ -255,7 +256,8 @@ export default function CareersPage() {
               </div>
             </div>
           </section>
-        </main>
+        <CareerBenefits />
+          </main>
         <Footer />
         <WhatsAppFloat />
       </div>
