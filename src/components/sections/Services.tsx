@@ -50,9 +50,9 @@ export function Services() {
 
     const handleHash = () => {
       const hash = window.location.hash;
-      if (hash === "#facilities-management") {
+      if (hash === "/services/facilities-management") {
         syncFromHashOrEvent("facilities");
-      } else if (hash === "#manpower-solutions") {
+      } else if (hash === "/services/manpower-solutions") {
         syncFromHashOrEvent("manpower");
       }
     };
