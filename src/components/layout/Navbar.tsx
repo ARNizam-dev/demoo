@@ -221,26 +221,8 @@ export function Navbar() {
                             <Link
                               key={child.label}
                               href={child.href}
-                              onClick={(e) => {
+                              onClick={() => {
                                 setServicesOpen(false);
-                                const division = child.href.includes(
-                                  "facilities"
-                                )
-                                  ? "facilities"
-                                  : "manpower";
-                                if (window.location.pathname === "/") {
-                                  e.preventDefault();
-                                  window.history.replaceState(
-                                    null,
-                                    "",
-                                    child.href
-                                  );
-                                  window.dispatchEvent(
-                                    new CustomEvent("gtc-select-division", {
-                                      detail: { division },
-                                    })
-                                  );
-                                }
                               }}
                               className="block px-4 py-2.5 text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-accent"
                             >
@@ -333,27 +315,9 @@ export function Navbar() {
                           <li key={child.label}>
                             <Link
                               href={child.href}
-                              onClick={(e) => {
+                              onClick={() => {
                                 setMobileOpen(false);
                                 setMobileSubOpen(false);
-                                const division = child.href.includes(
-                                  "facilities"
-                                )
-                                  ? "facilities"
-                                  : "manpower";
-                                if (window.location.pathname === "/") {
-                                  e.preventDefault();
-                                  window.history.replaceState(
-                                    null,
-                                    "",
-                                    child.href
-                                  );
-                                  window.dispatchEvent(
-                                    new CustomEvent("gtc-select-division", {
-                                      detail: { division },
-                                    })
-                                  );
-                                }
                               }}
                               className="block rounded-md px-2 py-2 text-xs font-medium text-white/75 hover:text-white"
                             >
