@@ -1,5 +1,6 @@
 "use client";
 
+import { CareerIntro } from "@/components/sections/CareerIntro";
 import { CareerBenefits } from "@/components/sections/CareerBenefits";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, FileUp, Send } from "lucide-react";
@@ -54,6 +55,8 @@ export default function CareersPage() {
               </p>
             </div>
           </section>
+
+          <CareerIntro />
 
           {/* Careers Application Form */}
           <section className="bg-surface py-14 lg:py-20">
