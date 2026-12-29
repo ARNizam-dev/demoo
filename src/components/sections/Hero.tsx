@@ -12,17 +12,6 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const HERO_CONTENT_SLIDES = [
   {
-    id: "slide-newyear",
-    eyebrow: "",
-    line1: "",
-    line2: "",
-    subtitle: "",
-    image: "/images/new-year-2027.jpg",
-    imageAlt: "Happy New Year 2027",
-    zoomDirection: "in" as const,
-    tone: "dark" as const,
-  },
-  {
     id: "slide-1",
     eyebrow: "UAE Manpower & Facilities",
     line1: "Powering Industries with",
