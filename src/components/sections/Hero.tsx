@@ -12,6 +12,17 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const HERO_CONTENT_SLIDES = [
   {
+    id: "slide-newyear",
+    eyebrow: "",
+    line1: "",
+    line2: "",
+    subtitle: "",
+    image: "/images/new-year-2027.jpg",
+    imageAlt: "Happy New Year 2027",
+    zoomDirection: "in" as const,
+    tone: "dark" as const,
+  },
+  {
     id: "slide-1",
     eyebrow: "UAE Manpower & Facilities",
     line1: "Powering Industries with",
@@ -126,11 +137,13 @@ export function Hero() {
 
   const currentSlide = HERO_CONTENT_SLIDES[slideIndex];
   const isLight = currentSlide.tone === "light";
+  const isBanner = currentSlide.id === "slide-newyear";
 
   return (
     <section
       id="home"
       aria-label="Hero"
+      style={isBanner ? { backgroundColor: "#002fb3" } : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
@@ -147,7 +160,7 @@ export function Hero() {
                 ? { opacity: 0 }
                 : {
                     opacity: 0,
-                    scale: currentSlide.zoomDirection === "in" ? 1 : 1.1,
+                    scale: isBanner ? 0.9 : currentSlide.zoomDirection === "in" ? 1 : 1.1, x: isBanner ? 80 : 0,
                   }
             }
             animate={
@@ -155,13 +168,14 @@ export function Hero() {
                 ? { opacity: 1 }
                 : {
                     opacity: 1,
-                    scale: currentSlide.zoomDirection === "in" ? 1.1 : 1,
+                    scale: isBanner ? 1 : currentSlide.zoomDirection === "in" ? 1.1 : 1, x: 0,
                   }
             }
             exit={{ opacity: 0 }}
             transition={{
               opacity: { duration: 1.1, ease: EASE },
-              scale: { duration: 6.5, ease: "easeOut" },
+              x: { duration: 0.9, ease: EASE },
+              scale: { duration: isBanner ? 2.5 : 6.5, ease: "easeOut" },
             }}
             className="absolute inset-0 will-change-transform"
           >
@@ -172,7 +186,7 @@ export function Hero() {
               priority
               quality={95}
               sizes="100vw"
-              className="object-cover object-center brightness-[1.15] contrast-[1.04] saturate-[1.05]"
+              className={isBanner ? "object-contain object-center lg:object-bottom" : "object-cover object-center brightness-[1.15] contrast-[1.04] saturate-[1.05]"}
             />
           </motion.div>
         </AnimatePresence>
@@ -187,7 +201,7 @@ export function Hero() {
         />
 
         {/* Soft dark-slide left readability wash only (NO white gradient on light slides!) */}
-        {!isLight && (
+        {!isLight && !isBanner && (
           <div
             className="absolute inset-0 z-[1] transition-opacity duration-700"
             style={{
@@ -201,7 +215,7 @@ export function Hero() {
       {/* Main Content — 6 Concise Slides with Adaptive Light/Dark Text */}
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
-          <div className="min-h-[185px] sm:min-h-[210px]">
+          <div className={`min-h-[185px] sm:min-h-[210px] ${isBanner ? "invisible" : ""}`}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide.id}
@@ -259,7 +273,7 @@ export function Hero() {
           </div>
 
           {/* CTA Buttons (adapt smoothly to slide tone) */}
-          <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7">
+          <div className={`mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7 ${isBanner ? "invisible" : ""}`}>
             <motion.button
               type="button"
               onClick={() => openQuoteModal()}
@@ -307,7 +321,7 @@ export function Hero() {
 
           {/* Sleek Glass Arrow Controls (no numbers, tone-adaptive) */}
           <div
-            className={`mt-8 inline-flex items-center gap-3 rounded-full border p-1.5 shadow-[0_10px_28px_rgba(2,9,23,0.25)] backdrop-blur-md transition-colors duration-300 ${
+            className={`${isBanner ? "lg:-translate-x-52" : ""} mt-8 inline-flex items-center gap-3 rounded-full border p-1.5 shadow-[0_10px_28px_rgba(2,9,23,0.25)] backdrop-blur-md transition-colors duration-300 ${
               isLight
                 ? "border-[#061440]/15 bg-white/75"
                 : "border-white/20 bg-[#030D1C]/55"

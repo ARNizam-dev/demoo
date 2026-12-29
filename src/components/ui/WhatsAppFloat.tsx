@@ -11,7 +11,7 @@ export function WhatsAppFloat() {
         className="absolute inset-0 animate-ping rounded-full bg-emerald-500/35 motion-reduce:hidden"
       />
       <Link
-        href="https://wa.me/97141234567"
+        href="https://wa.me/971502998347"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with GTCGlobal on WhatsApp"

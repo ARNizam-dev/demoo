@@ -46,7 +46,7 @@ const LEADERS = [
     role: "Co-Founder & Director",
     label: "Co-Founder & Director's Message",
     title: "Honest Service, Lasting Results",
-    photo: "/images/team/marjan-marzook-v2.png",
+    photo: "/images/team/marjan-marzook.jpg",
     message:
       "From the start, our strength has been a team that treats every client challenge as its own. We supply skilled people and dependable facility support so that your projects stay safe, compliant and on schedule. Our aim is simple: to be a partner you can rely on through every stage of a project. We listen carefully, respond quickly and stand behind the people we deploy, from manpower supply to facilities management.",
   },
